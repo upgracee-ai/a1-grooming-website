@@ -276,3 +276,10 @@
 - 대표 주소는 **https://www.a1-grooming.com** (a1-grooming.com으로 들어오면 www로 넘어감, Vercel 추천 설정). site.config.json siteUrl도 이 주소로 바꿈 → 사이트맵·robots 주소에 반영.
 - 예전 주소 a1-grooming-website.vercel.app 도 계속 열림.
 - 아직 정식 오픈 전(검색 막힘). 오픈할 때 launched를 true로.
+
+## 23. 정식 오픈 · 검색엔진 등록 (2026-12-11)
+- site.config.json launched = true → 검색 막기 해제, robots.txt에 사이트맵 주소. 첫 화면에 canonical(https://www.a1-grooming.com/) 추가.
+- 구글 서치 콘솔(upgracee@gmail.com): URL 접두어 속성 https://www.a1-grooming.com/ · HTML 태그로 소유 확인 · sitemap.xml 제출 · 첫 화면 색인 요청.
+- 빙 웹마스터(upgracee@gmail.com 구글 로그인): 구글 서치 콘솔에서 가져오기 · 사이트맵 성공.
+- 네이버 서치어드바이저(네이버 계정 '에이원'): 사이트 등록 · HTML 태그 소유 확인(자동입력 방지 문자는 대표님이 입력).
+- index.html의 google-site-verification / naver-site-verification 메타태그는 지우면 소유 확인이 풀리니 그대로 둔다.
