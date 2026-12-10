@@ -134,10 +134,19 @@ p{margin:0}
   background-size:calc(var(--w,600) * 1px) 100%;background-repeat:repeat-x;
   background-position:calc((var(--sh) * var(--w,600) - var(--x,0)) * 1px) 0}
 @keyframes sheen{to{--sh:1}}
-.hero .sub{margin-top:18px;font-size:clamp(18px,2.2vw,24px);color:var(--ink-2);line-height:1.45}
+.hero .sub{margin-top:20px;font-size:clamp(22px,2.8vw,32px);font-weight:600;color:#fff;line-height:1.35;letter-spacing:-0.03em}
+.loc{position:relative;display:inline-flex;align-items:center;gap:6px;font-style:normal;font-weight:800;color:var(--acc);text-shadow:0 0 22px rgba(143,211,255,.55);padding:0 2px}
+.loc svg{width:.85em;height:.85em;flex:none;animation:pin 2.4s var(--ease) infinite}
+@keyframes pin{0%,100%{transform:translateY(0)}20%{transform:translateY(-5px)}40%{transform:translateY(0)}}
+.loc::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--acc),#fff,var(--acc));background-size:200% 100%;box-shadow:0 0 12px var(--glow);
+  transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--ease) 1.1s;animation:flow 3s linear infinite}
+.hero.in .loc::after{transform:scaleX(1)}
+@keyframes flow{to{background-position:-200% 0}}
 .points{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:12px;font-size:16px;color:var(--ink-2)}
 .points li{display:flex;gap:12px;align-items:baseline}
-.points li .mono{font-size:12px;margin:0;display:inline;color:var(--acc)}
+.points li{align-items:center}
+.points li .mono{margin:0;display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 8px;border-radius:999px;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--acc-ink);background:linear-gradient(180deg,#fff,var(--acc));box-shadow:0 0 14px var(--glow);flex:none}
+.points li{color:#fff;font-weight:500}
 .calm{margin-top:30px;font-size:15px;color:var(--ink-3);line-height:1.55;max-width:36em}
 .calm + .calm{margin-top:4px}
 .cta{margin-top:30px}
@@ -147,6 +156,9 @@ p{margin:0}
 .cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cta-grid .glass{width:100%}
 .cta .wide{width:100%;margin-top:10px;justify-content:space-between}
+.cta-grid.sub2{margin-top:10px;gap:8px}
+.glass.small{min-height:44px;font-size:14px;padding:0 14px;border-radius:13px;font-weight:500}
+.glass.small .ic{width:16px;height:16px}
 .proof{list-style:none;margin:36px 0 0;padding:20px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .proof b{display:block;font-size:clamp(17px,1.8vw,20px);letter-spacing:-0.03em}
 .proof span{font-size:13px;color:var(--ink-3)}
@@ -205,7 +217,8 @@ p{margin:0}
 .wk-strip li b{font-size:17px;letter-spacing:-0.02em}
 .wk-strip li.real{border-color:rgba(143,211,255,.6);background:linear-gradient(180deg,rgba(143,211,255,.22),rgba(143,211,255,.06));box-shadow:0 0 22px -8px var(--glow)}
 .wk-strip li.real b{color:var(--acc)}
-.wk-strip li.wig{background:rgba(255,255,255,.08)}
+.wk-strip li.wig{border-color:rgba(125,227,195,.6);background:linear-gradient(180deg,rgba(125,227,195,.2),rgba(125,227,195,.05));box-shadow:0 0 22px -8px rgba(125,227,195,.45)}
+.wk-strip li.wig b{color:#7de3c3}
 .wk-strip li.free{border-style:dashed}
 .wk-strip li::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%);transform:translateX(-120%);animation:wkSweep 6s ease-in-out infinite}
 .wk-strip li:nth-child(2)::after{animation-delay:.15s}.wk-strip li:nth-child(3)::after{animation-delay:.3s}.wk-strip li:nth-child(4)::after{animation-delay:.45s}.wk-strip li:nth-child(5)::after{animation-delay:.6s}
@@ -213,7 +226,7 @@ p{margin:0}
 .wk-key{margin-top:12px;font-size:14px;color:var(--ink-3);line-height:1.8}
 .wk-key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 6px 0 10px;vertical-align:middle}
 .wk-key i:first-child{margin-left:0}
-.k-real{background:var(--acc);box-shadow:0 0 8px var(--glow)}.k-wig{background:rgba(255,255,255,.4)}.k-free{border:1px dashed rgba(255,255,255,.6)}
+.k-real{background:var(--acc);box-shadow:0 0 8px var(--glow)}.k-wig{background:#7de3c3;box-shadow:0 0 8px rgba(125,227,195,.6)}.k-free{border:1px dashed rgba(255,255,255,.6)}
 @media (max-width:520px){.wk-strip li{flex-direction:column;align-items:center;padding:10px 4px;gap:2px}.wk-strip li b{font-size:15px}}
 
 /* ---------- 섹션 공통 ---------- */
@@ -225,7 +238,7 @@ section.alt{background:var(--bg-2)}
 @keyframes pulse{50%{opacity:.35;box-shadow:0 0 4px 0 rgba(143,211,255,.3)}}
 .rows{border-top:1px solid var(--line-2)}
 .row{display:grid;grid-template-columns:80px 1fr;gap:20px;padding:28px 0;border-bottom:1px solid var(--line)}
-.row .num{font-family:var(--mono);font-size:14px;color:var(--acc);padding-top:6px}
+.row .num{display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 8px;border-radius:999px;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--acc-ink);background:linear-gradient(180deg,#fff,var(--acc));box-shadow:0 0 14px var(--glow);flex:none;justify-self:start;margin-top:4px}
 .row.nonum{grid-template-columns:1fr}
 .row p{color:var(--ink-2);margin-top:8px;max-width:40em}
 
@@ -272,7 +285,7 @@ section.alt{background:var(--bg-2)}
 /* 이런 분께 */
 .fit{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;border-top:1px solid var(--line-2)}
 .fit div{padding:26px 0;border-bottom:1px solid var(--line);font-size:clamp(20px,2.2vw,26px);font-weight:500;letter-spacing:-0.02em;line-height:1.35;display:flex;gap:16px}
-.fit .mono{padding-top:6px;color:var(--acc)}
+.fit .mono{display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 8px;border-radius:999px;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--acc-ink);background:linear-gradient(180deg,#fff,var(--acc));box-shadow:0 0 14px var(--glow);flex:none;margin-top:4px}
 
 /* 수강생 이야기 */
 .review{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;border:1px solid var(--line-2);border-radius:32px;padding:clamp(28px,5vw,56px);
@@ -434,7 +447,7 @@ body.has-dock footer{padding-bottom:calc(32px + 80px)}
       <div class="hero-l">
       <span class="badge fade"><b>KKF</b>한국애견연맹 정식 인증 · 하남 미사</span>
       <h1 id="h1"><span class="line" data-split>에이원</span><span class="line shine" data-split>애견미용학원</span></h1>
-      <p class="sub fade">꼬똥 실견으로 배우는 하남 미사 애견미용학원</p>
+      <p class="sub fade">꼬똥 실견으로 배우는<br><em class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>하남 미사</em> 애견미용학원</p>
       </div>
       <div class="hero-r">
       <ul class="points fade">
@@ -450,13 +463,15 @@ body.has-dock footer{padding-bottom:calc(32px + 80px)}
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>톡톡 상담</a>
           <a class="glass tinted" href="tel:031-699-6500" data-track="click_call" data-loc="hero">
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>전화 상담</a>
-          <a class="glass" href="https://blog.naver.com/grooming2026" target="_blank" rel="noopener" data-track="click_blog" data-loc="hero">
-            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h6"/></svg>블로그</a>
-          <a class="glass" href="https://www.instagram.com/a1_grooming_academy" target="_blank" rel="noopener" data-track="click_instagram" data-loc="hero">
-            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".8" fill="currentColor"/></svg>인스타그램</a>
         </div>
         <a class="glass frosted wide" href="https://m.place.naver.com/place/2075232222" target="_blank" rel="noopener" data-track="click_place" data-loc="hero">
           <span>네이버 플레이스 · 리뷰 · 길찾기</span><span class="arrow" aria-hidden="true">↗</span></a>
+        <div class="cta-grid sub2">
+          <a class="glass small" href="https://blog.naver.com/grooming2026" target="_blank" rel="noopener" data-track="click_blog" data-loc="hero">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h6"/></svg>블로그</a>
+          <a class="glass small" href="https://www.instagram.com/a1_grooming_academy" target="_blank" rel="noopener" data-track="click_instagram" data-loc="hero">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".8" fill="currentColor"/></svg>인스타그램</a>
+        </div>
       </div>
       </div>
       <ul class="proof fade">
@@ -660,7 +675,6 @@ body.has-dock footer{padding-bottom:calc(32px + 80px)}
           </ul>
           <div class="vbtns">
             <a class="glass frosted" href="https://map.naver.com/p/entry/place/2075232222" target="_blank" rel="noopener" data-track="click_place" data-loc="visit"><span>네이버 지도 길찾기</span><span class="arrow" aria-hidden="true">↗</span></a>
-            <a class="glass tinted" href="https://talk.naver.com/wjbnion" data-track="click_talktalk" data-loc="visit"><span>톡톡으로 상담 일정 잡기</span><span class="arrow" aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
