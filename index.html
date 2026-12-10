@@ -12,7 +12,7 @@
 <meta property="og:title" content="에이원 애견미용학원 — 꼬똥 실견으로 배우는 하남 미사 애견미용학원">
 <meta property="og:description" content="KKF 인증 · 주 2회 실견 실습(1회는 꼬똥) · 같은 층 직영 샵 · 톡톡·전화 상담">
 <meta property="og:locale" content="ko_KR">
-<link rel="alternate" type="application/rss+xml" title="에이원 애견미용학원 블로그" href="/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="에이원 애견미용학원 블로그" href="https://rss.blog.naver.com/grooming2026.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b18'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%238fd3ff'%3EA1%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -294,6 +294,16 @@ section.alt{background:var(--bg-2)}
 .fit .mono{display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 8px;border-radius:999px;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--acc-ink);background:linear-gradient(180deg,#fff,var(--acc));box-shadow:0 0 14px var(--glow);flex:none;margin-top:4px}
 
 /* 수강생 이야기 */
+.news-wrap{flex:1 0 100%;margin-top:8px;padding-top:24px;border-top:1px solid var(--line)}
+.news-wrap:has(.news:empty){display:none}
+.news-l{display:block;color:var(--acc);font-size:12px;margin-bottom:8px}
+.news{list-style:none;margin:0;padding:0}
+.news a{display:grid;grid-template-columns:1fr 28px;gap:4px 12px;align-items:center;padding:16px 4px;border-bottom:1px solid var(--line);transition:background .4s var(--ease)}
+.news li:last-child a{border-bottom:0}
+.news a .mono{grid-column:1;font-size:12px;text-transform:none;letter-spacing:.02em}
+.news a b{grid-column:1;font-size:clamp(17px,1.8vw,20px);font-weight:600;line-height:1.4;letter-spacing:-0.02em;transition:color .4s var(--ease)}
+.news a .go{grid-column:2;grid-row:1/3;color:var(--acc);font-size:18px;transition:transform .4s var(--ease)}
+.news a:hover b{color:var(--acc)}.news a:hover .go{transform:translate(2px,-2px)}
 .review{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;border:1px solid var(--line-2);border-radius:32px;padding:clamp(28px,5vw,56px);
   background:radial-gradient(80% 120% at 100% 0%,rgba(143,211,255,.14),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01))}
 
@@ -327,6 +337,12 @@ footer ul li.t{color:var(--ink-3);padding:10px 0}
 .soc{display:grid;grid-template-columns:44px 1fr 36px;align-items:center;gap:14px;min-height:64px;padding:10px 12px 10px 10px;border-radius:18px;border:1px solid var(--line-2);
   background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));transition:border-color .5s var(--ease),transform .5s var(--ease),box-shadow .5s var(--ease)}
 .soc:hover{border-color:rgba(143,211,255,.7);transform:translateX(4px);box-shadow:0 0 30px -10px var(--glow)}
+/* 학원 블로그 카드 강조: 빛나는 테두리가 숨 쉬듯 */
+.soc.hot{border-color:rgba(143,211,255,.75);background:linear-gradient(180deg,rgba(143,211,255,.16),rgba(143,211,255,.04));animation:hotGlow 2.8s ease-in-out infinite}
+.soc.hot .sn{color:var(--acc-hi)}
+.soc-new{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-style:normal;font-size:11px;font-weight:700;vertical-align:2px;color:var(--acc-ink);background:linear-gradient(180deg,#fff,var(--acc));box-shadow:0 0 12px var(--glow)}
+@keyframes hotGlow{0%,100%{box-shadow:0 0 0 1px rgba(143,211,255,.25),0 0 18px -6px var(--glow)}50%{box-shadow:0 0 0 1px rgba(143,211,255,.6),0 0 34px -4px var(--glow)}}
+@media (prefers-reduced-motion:reduce){.soc.hot{animation:none;box-shadow:0 0 0 1px rgba(143,211,255,.5),0 0 26px -6px var(--glow)}}
 .soc .si{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;color:#fff;font-weight:800;font-size:18px}
 .soc .si svg{width:22px;height:22px}
 .si.blog{background:#03c75a}
@@ -421,7 +437,7 @@ body.has-dock footer{padding-bottom:calc(32px + 80px)}
     <div class="bar">
       <a class="logo" href="#top" aria-label="에이원 애견미용학원 처음으로"><b aria-hidden="true">A1</b><span>에이원</span></a>
       <nav class="nav" aria-label="주요 메뉴">
-        <a href="#why">특징</a><a href="#people">원장·강사</a><a href="#courses">교육과정</a><a href="#visit">오시는 길</a><a href="/blog/">블로그</a>
+        <a href="#why">특징</a><a href="#people">원장·강사</a><a href="#courses">교육과정</a><a href="#visit">오시는 길</a><a href="https://blog.naver.com/grooming2026" target="_blank" rel="noopener" data-track="click_blog" data-loc="nav">블로그 ↗</a>
       </nav>
       <div class="bar-r">
         <a class="glass tinted" href="https://talk.naver.com/wjbnion" data-track="click_talktalk" data-loc="header">상담 예약 <span class="arrow" aria-hidden="true">↗</span></a>
@@ -438,7 +454,7 @@ body.has-dock footer{padding-bottom:calc(32px + 80px)}
       <li><a href="#people"><span class="mono">02</span>원장·강사</a></li>
       <li><a href="#courses"><span class="mono">03</span>교육과정</a></li>
       <li><a href="#visit"><span class="mono">04</span>오시는 길</a></li>
-      <li><a href="/blog/"><span class="mono">05</span>블로그</a></li>
+      <li><a href="https://blog.naver.com/grooming2026" target="_blank" rel="noopener" data-track="click_blog" data-loc="menu"><span class="mono">05</span>블로그 ↗</a></li>
     </ul>
   </div>
 </nav>
@@ -638,10 +654,16 @@ body.has-dock footer{padding-bottom:calc(32px + 80px)}
     <div class="wrap">
       <div class="review">
         <div class="head" style="margin:0">
-          <span class="mono">06 — Stories</span>
-          <h2 id="reviews-h">수강생 이야기는<br><span class="dim">블로그에서</span></h2>
+          <span class="mono">06 — Blog</span>
+          <h2 id="reviews-h">수강생 이야기와 소식은<br><span class="dim">블로그에서</span></h2>
         </div>
-        <a class="glass frosted" href="https://blog.naver.com/PostList.naver?blogId=grooming2026&amp;categoryNo=16" target="_blank" rel="noopener" data-track="click_blog" data-loc="stories">수강생 이야기 보러 가기 <span class="arrow" aria-hidden="true">↗</span></a>
+        <div class="review-btns">
+          <a class="glass frosted" href="https://blog.naver.com/PostList.naver?blogId=grooming2026&amp;categoryNo=16" target="_blank" rel="noopener" data-track="click_blog" data-loc="stories">수강생 이야기 보러 가기 <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <div class="news-wrap">
+          <span class="mono news-l">Latest — 블로그 최신 글</span>
+          <ul class="news" id="news" aria-live="polite"></ul>
+        </div>
       </div>
     </div>
   </section>
@@ -690,9 +712,9 @@ body.has-dock footer{padding-bottom:calc(32px + 80px)}
         <span class="mono">Socials — 누르면 바로 이동</span>
         <div class="socials">
           <a class="soc" href="https://m.place.naver.com/place/2075232222" target="_blank" rel="noopener" data-track="click_place" data-loc="footer">
-            <span class="si place" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg></span><span><span class="sn">네이버 플레이스</span><span class="sh">리뷰 · 길찾기</span></span><span class="go" aria-hidden="true">↗</span></a>
-          <a class="soc" href="https://blog.naver.com/grooming2026" target="_blank" rel="noopener" data-track="click_blog" data-loc="footer">
-            <span class="si blog" aria-hidden="true">b</span><span><span class="sn">네이버 블로그</span><span class="sh">blog.naver.com/grooming2026</span></span><span class="go" aria-hidden="true">↗</span></a>
+            <span class="si place" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg></span><span><span class="sn">에이원 플레이스</span><span class="sh">리뷰 · 길찾기</span></span><span class="go" aria-hidden="true">↗</span></a>
+          <a class="soc hot" href="https://blog.naver.com/grooming2026" target="_blank" rel="noopener" data-track="click_blog" data-loc="footer">
+            <span class="si blog" aria-hidden="true">b</span><span><span class="sn">학원 블로그 <em class="soc-new">새 글</em></span><span class="sh">blog.naver.com/grooming2026</span></span><span class="go" aria-hidden="true">↗</span></a>
           <a class="soc" href="https://www.instagram.com/a1_grooming_academy" target="_blank" rel="noopener" data-track="click_instagram" data-loc="footer">
             <span class="si insta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="#fff" stroke="none"/></svg></span><span><span class="sn">인스타그램</span><span class="sh">@a1_grooming_academy</span></span><span class="go" aria-hidden="true">↗</span></a>
         </div>
@@ -702,7 +724,6 @@ body.has-dock footer{padding-bottom:calc(32px + 80px)}
         <ul>
           <li><a href="https://talk.naver.com/wjbnion" data-track="click_talktalk" data-loc="footer">네이버 톡톡</a></li>
           <li><a href="tel:031-699-6500" data-track="click_call" data-loc="footer">031-699-6500</a></li>
-          <li><a href="/blog/">학원 블로그</a></li>
           <li class="t">경기 하남시 미사대로 430, 2층 218호<br>월 10–17시 · 화·수·목 10–22시<br>금·토·일 휴무</li>
         </ul>
       </div>
@@ -948,6 +969,17 @@ const FINE = matchMedia('(hover:hover) and (pointer:fine)').matches;
   document.addEventListener('pointerleave', () => c.style.opacity = 0);
   document.addEventListener('pointerover', e => c.classList.toggle('big', !!e.target.closest('a,button')));
   (function loop(){ cx += (x - cx) * .18; cy += (y - cy) * .18; c.style.transform = 'translate(' + cx + 'px,' + cy + 'px)'; requestAnimationFrame(loop); })();
+})();
+</script>
+<script>
+/* 네이버 블로그 최신 글: 배포 때 채운 목록을 화면에서 다시 최신으로 갱신 */
+(function(){
+  const ul = document.getElementById('news'); if (!ul || !window.fetch) return;
+  const e = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  fetch('/api/naver-blog').then(r => r.ok ? r.json() : null).then(d => {
+    if (!d || !d.items || !d.items.length) return;
+    ul.innerHTML = d.items.map(p => '<li><a href="' + e(p.link) + '" target="_blank" rel="noopener" data-track="click_blog" data-loc="news"><span class="mono">' + e(p.date) + (p.category ? ' · ' + e(p.category) : '') + '</span><b>' + e(p.title) + '</b><span class="go" aria-hidden="true">↗</span></a></li>').join('');
+  }).catch(() => {});
 })();
 </script>
 </body>

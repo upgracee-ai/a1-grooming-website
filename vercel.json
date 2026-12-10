@@ -1,16 +1,4 @@
 {
   "buildCommand": "node build.mjs",
-  "outputDirectory": "dist",
-  "trailingSlash": true,
-  "headers": [
-    {
-      "source": "/rss.xml",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "application/rss+xml; charset=utf-8"
-        }
-      ]
-    }
-  ]
+  "outputDirectory": "dist"
 }
