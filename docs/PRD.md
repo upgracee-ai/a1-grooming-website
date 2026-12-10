@@ -235,3 +235,8 @@
 - 현장 단락 왼쪽 표시(샵·매달·특강·대회) 삭제. 원장 버튼 → '25년 차 원장이 직접 쓴 이야기'.
 - 소셜 순서: 플레이스 → 블로그 → 인스타.
 - 블로그 글의 취미반 요일은 대표님이 직접 고침.
+
+## 16. 배포 (2026-12-10)
+- GitHub 공개 저장소: https://github.com/upgracee-ai/a1-grooming-website
+- Vercel 주소: https://a1-grooming-website.vercel.app (main에 Push하면 자동 반영)
+- 정식 오픈 전 검색 막기: index.html의 robots noindex 한 줄 + robots.txt. 도메인 연결 후 오픈할 때 풀고 구글·네이버·빙에 등록.
