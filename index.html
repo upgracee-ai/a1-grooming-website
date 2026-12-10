@@ -222,6 +222,7 @@ p{margin:0}
 .wk-strip li.wig{border-color:rgba(125,227,195,.6);background:linear-gradient(180deg,rgba(125,227,195,.2),rgba(125,227,195,.05));box-shadow:0 0 22px -8px rgba(125,227,195,.45)}
 .wk-strip li.wig b{color:#7de3c3}
 .wk-strip li.free{border-style:dashed}
+.wk-strip li.off{opacity:.45;background:transparent}.wk-strip li.off b{color:var(--ink-3)}.wk-strip li.off::after{display:none}
 .wk-strip li::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%);transform:translateX(-120%);animation:wkSweep 6s ease-in-out infinite}
 .wk-strip li:nth-child(2)::after{animation-delay:.15s}.wk-strip li:nth-child(3)::after{animation-delay:.3s}.wk-strip li:nth-child(4)::after{animation-delay:.45s}.wk-strip li:nth-child(5)::after{animation-delay:.6s}
 @keyframes wkSweep{0%,60%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
@@ -524,9 +525,9 @@ body.has-dock footer{padding-bottom:calc(32px + 80px)}
           <li class="real"><span class="mono">Tue</span><b>실견</b></li>
           <li class="real"><span class="mono">Wed</span><b>실견</b></li>
           <li class="wig"><span class="mono">Thu</span><b>위그</b></li>
-          <li class="free"><span class="mono">Fri</span><b>자유</b></li>
+          <li class="off"><span class="mono">Fri</span><b>휴무</b></li>
         </ol>
-        <p class="wk-key"><i class="k-real"></i>실견: 실제 강아지로 미용 <i class="k-wig"></i>위그: 라인·가위 기본기 <span class="wk-free"><i class="k-free"></i>자유 실습: 월·금 10–17시, 부족한 부분을 자유롭게 보완</span></p>
+        <p class="wk-key"><i class="k-real"></i>실견: 실제 강아지로 미용 <i class="k-wig"></i>위그: 라인·가위 기본기 <span class="wk-free"><i class="k-free"></i>자유 실습: 월 10–17시, 부족한 부분을 자유롭게 보완</span></p>
       </div>
     </div>
   </section>
@@ -666,7 +667,7 @@ body.has-dock footer{padding-bottom:calc(32px + 80px)}
           <ul class="vlist">
             <li><span class="mono">Navi</span><span>경기 하남시 미사대로 430, 2층 218호</span></li>
             <li><span class="mono">Parking</span><span>넓은 지하주차장, 수강생 주차비 지원</span></li>
-            <li><span class="mono">Hours</span><span>월·금 10:00 – 17:00 (자유 실습)<br>화·수·목 10:00 – 22:00<br>주말 휴무</span></li>
+            <li><span class="mono">Hours</span><span>월 10:00 – 17:00 (자유 실습)<br>화·수·목 10:00 – 22:00<br>금·토·일 휴무</span></li>
             <li><span class="mono">Call</span><span>031-699-6500</span></li>
           </ul>
           <div class="vbtns">
@@ -702,7 +703,7 @@ body.has-dock footer{padding-bottom:calc(32px + 80px)}
           <li><a href="https://talk.naver.com/wjbnion" data-track="click_talktalk" data-loc="footer">네이버 톡톡</a></li>
           <li><a href="tel:031-699-6500" data-track="click_call" data-loc="footer">031-699-6500</a></li>
           <li><a href="/blog/">학원 블로그</a></li>
-          <li class="t">경기 하남시 미사대로 430, 2층 218호<br>월·금 10–17시 · 화·수·목 10–22시<br>주말 휴무</li>
+          <li class="t">경기 하남시 미사대로 430, 2층 218호<br>월 10–17시 · 화·수·목 10–22시<br>금·토·일 휴무</li>
         </ul>
       </div>
     </div>
