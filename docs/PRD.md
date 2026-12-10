@@ -282,4 +282,5 @@
 - 구글 서치 콘솔(upgracee@gmail.com): URL 접두어 속성 https://www.a1-grooming.com/ · HTML 태그로 소유 확인 · sitemap.xml 제출 · 첫 화면 색인 요청.
 - 빙 웹마스터(upgracee@gmail.com 구글 로그인): 구글 서치 콘솔에서 가져오기 · 사이트맵 성공.
 - 네이버 서치어드바이저(네이버 계정 '에이원'): 사이트 등록 · HTML 태그 소유 확인(자동입력 방지 문자는 대표님이 입력).
+  - 사이트맵 제출 완료(2026-12-11, 대표님 직접). 네이버 입력 칸은 /sitemap.xml 형식이 안 통하니 직접 제출 화면에서 넣어야 함.
 - index.html의 google-site-verification / naver-site-verification 메타태그는 지우면 소유 확인이 풀리니 그대로 둔다.
