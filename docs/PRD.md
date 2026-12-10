@@ -270,3 +270,9 @@
 - 메뉴 '블로그'는 네이버 블로그로 바로 이동. 첫 화면 RSS 안내 링크도 네이버 RSS를 가리킴.
 - 소셜 카드 이름: 에이원 플레이스 · 학원 블로그 · 인스타그램. 학원 블로그 카드는 테두리가 숨 쉬듯 빛나고 '새 글' 표시.
 - sitemap.xml(첫 화면)·robots.txt·오픈 스위치(site.config.json launched)는 그대로.
+
+## 22. 도메인 연결 (2026-12-11)
+- 도메인 **a1-grooming.com** (Vercel에서 구매, 2027-12-11 자동 갱신).
+- 대표 주소는 **https://www.a1-grooming.com** (a1-grooming.com으로 들어오면 www로 넘어감, Vercel 추천 설정). site.config.json siteUrl도 이 주소로 바꿈 → 사이트맵·robots 주소에 반영.
+- 예전 주소 a1-grooming-website.vercel.app 도 계속 열림.
+- 아직 정식 오픈 전(검색 막힘). 오픈할 때 launched를 true로.
