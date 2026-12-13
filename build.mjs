@@ -1,6 +1,7 @@
 // 배포할 때 Vercel이 실행하는 스크립트 (node build.mjs)
 // dist/ 폴더에 아래를 만든다.
 //   - index.html   첫 화면 + 네이버 블로그 최신 글 3개(배포 시점 기준. 화면에서 다시 최신으로 갱신됨)
+//   - courses/     교육과정·교육비 페이지 (academy.json + courses.template.html)
 //   - sitemap.xml  사이트맵
 //   - robots.txt   정식 오픈 전에는 검색 막기
 // 설정은 site.config.json 한 곳에서 바꾼다.
@@ -30,13 +31,50 @@ if (items.length) {
   const li = items.map((p) => `<li><a href="${esc(p.link)}" target="_blank" rel="noopener" data-track="click_blog" data-loc="news"><span class="mono">${esc(p.date)}${p.category ? ' · ' + esc(p.category) : ''}</span><b>${esc(p.title)}</b><span class="go" aria-hidden="true">↗</span></a></li>`).join('');
   home = home.replace(/(<ul class="news" id="news"[^>]*>)[\s\S]*?(<\/ul>)/, `$1${li}$2`);
 }
+
+// 학원 정보(academy.json) → 화면과 다르면 배포를 멈춘다
+const ac = JSON.parse(readFileSync(join(ROOT, 'academy.json'), 'utf8'));
+const won = (n) => n.toLocaleString('en-US') + '원';
+for (const c of ac.courses) {
+  const card = home.match(new RegExp(`<article class="course" id="${c.id}">.*?</article>`, 's'))?.[0] || '';
+  if (!card.includes(`<h3>${c.name}`) || !card.includes(won(c.price))) throw new Error(`첫 화면 과정 카드와 academy.json이 달라요: ${c.name}`);
+}
+for (const f of ac.faq) if (!home.includes(`<summary>${f.q}</summary><p>${f.a}</p>`)) throw new Error(`첫 화면 질문과 academy.json이 달라요: ${f.q}`);
+
+const ORG = SITE + '/#academy';
+const day = (d, opens, closes) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: d, opens, closes });
+const course = (c) => ({
+  '@type': 'Offer', price: c.price, priceCurrency: 'KRW', url: SITE + '/courses/',
+  priceSpecification: { '@type': 'UnitPriceSpecification', price: c.price, priceCurrency: 'KRW', unitText: c.unit },
+  itemOffered: { '@type': 'Course', name: c.name, description: [c.desc, c.len].filter(Boolean).join(' / '), provider: { '@id': ORG } },
+});
+const org = {
+  '@type': ['EducationalOrganization', 'LocalBusiness'], '@id': ORG, name: ac.name, url: SITE + '/', telephone: '+82-' + ac.phone.slice(1),
+  address: { '@type': 'PostalAddress', addressCountry: 'KR', addressRegion: '경기도', addressLocality: '하남시', streetAddress: ac.street },
+  openingHoursSpecification: [day(['Monday'], '10:00', '17:00'), day(['Tuesday', 'Wednesday', 'Thursday'], '10:00', '22:00')],
+  sameAs: ac.links,
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: '교육과정과 교육비', itemListElement: ac.courses.map(course) },
+};
+const faqLd = { '@type': 'FAQPage', mainEntity: ac.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+const ld = (...g) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': g }).replace(/</g, '\\u003c')}</script>`;
+home = home.replace('<!--JSONLD-->', () => ld(org, faqLd));
 writeFileSync(join(OUT, 'index.html'), home);
+
+// 교육과정·교육비 페이지
+const rows = ac.courses.map((c) => `<tr><th scope="row">${esc(c.name)}${c.tag ? ` <small>${esc(c.tag)}</small>` : ''}</th><td>${esc(c.desc)}${c.len ? `<span class="len">${esc(c.len)}</span>` : ''}</td><td class="won"><small>${c.unit}</small> ${won(c.price)}</td></tr>`).join('\n');
+const tpl = readFileSync(join(ROOT, 'courses.template.html'), 'utf8');
+mkdirSync(join(OUT, 'courses'), { recursive: true });
+writeFileSync(join(OUT, 'courses', 'index.html'), tpl
+  .replace('<!--ROBOTS-->', cfg.launched ? '' : '<meta name="robots" content="noindex, nofollow">')
+  .replace('<!--ICON-->', () => home.match(/<link rel="icon"[^>]*>/)?.[0] || '')
+  .replaceAll('{{SITE}}', SITE).replace('<!--ROWS-->', () => rows).replace('<!--JSONLD-->', () => ld(org)));
 
 // 사이트맵
 const lastmod = new Date(statSync(join(ROOT, 'index.html')).mtime.getTime() + 9 * 3600e3).toISOString().slice(0, 10);
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${esc(SITE + '/')}</loc><lastmod>${lastmod}</lastmod></url>
+  <url><loc>${esc(SITE + '/courses/')}</loc><lastmod>${lastmod}</lastmod></url>
 </urlset>
 `);
 

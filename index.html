@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>에이원 애견미용학원 | 하남 미사 꼬똥 실견 애견미용 교육</title>
-<meta name="description" content="한국애견연맹(KKF) 인증 하남 미사 애견미용학원. 주 2회 실견 실습(1회는 꼬똥), 같은 층 직영 샵, 10년 이상 경력 강사진. 교육과정 7가지와 교육비를 확인하고 톡톡·전화로 상담하세요.">
+<meta name="description" content="한국애견연맹(KKF) 인증 하남 미사 애견미용학원. 주 2회 실견 실습(1회는 꼬똥), 같은 층 직영 샵, 10년 이상 경력 강사진. 교육과정 6가지와 교육비를 확인하고 톡톡·전화로 상담하세요.">
 <!-- 정식 오픈 전: 검색엔진 노출 막기. 오픈할 때 site.config.json 의 launched 를 true 로 바꾸면 배포 때 자동으로 빠져요 -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#070b18">
@@ -179,7 +179,7 @@ p{margin:0}
 .track{display:flex;gap:14px;width:max-content;animation:slide 32s linear infinite}
 .marquee:hover .track,.marquee:focus-within .track,.marquee.paused .track{animation-play-state:paused}
 @keyframes slide{to{transform:translateX(-50%)}}
-.mcard{flex:none;width:220px;height:104px;border:1px solid var(--line-2);padding:16px 20px;display:flex;flex-direction:column;justify-content:space-between;
+.mcard{flex:none;min-width:220px;gap:12px;white-space:nowrap;height:104px;border:1px solid var(--line-2);padding:16px 20px;display:flex;flex-direction:column;justify-content:space-between;
   background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01));transition:border-color .5s var(--ease),box-shadow .5s var(--ease),transform .5s var(--ease)}
 .mcard:hover{border-color:rgba(143,211,255,.7);box-shadow:0 0 30px -8px var(--glow);transform:translateY(-3px)}
 .mcard:nth-child(3n+1){border-radius:52px 14px 14px 14px}
@@ -288,6 +288,15 @@ section.alt{background:var(--bg-2)}
 .course h3{font-size:clamp(34px,4.2vw,52px);letter-spacing:-0.04em;line-height:1.05;margin-top:10px}
 .course .desc{color:var(--ink-2);margin-top:12px}
 .course .len{color:var(--ink-3);font-size:15px;margin-top:6px}
+.course h3 small{display:inline-block;font-size:.4em;font-weight:600;letter-spacing:-0.02em;color:var(--acc);vertical-align:.35em;margin-left:6px}
+.more{margin-top:28px}
+.faq{border-top:1px solid var(--line-2)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:72px;padding:18px 0;font-size:clamp(18px,2vw,23px);font-weight:600;letter-spacing:-0.025em;line-height:1.4}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--acc);font-size:26px;font-weight:400;line-height:1;transition:transform .4s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{padding:0 0 26px;color:var(--ink-2);max-width:44em}
 .price{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
 .price .mono{font-size:12px}
 .price b{font-size:clamp(24px,2.6vw,30px);letter-spacing:-0.03em;color:var(--acc);text-shadow:0 0 18px rgba(143,211,255,.3)}
@@ -420,7 +429,7 @@ body.has-dock footer{padding-bottom:calc(32px + 80px)}
   .proof{gap:10px;margin-top:28px}
   .proof span{font-size:12px}
   .row{grid-template-columns:44px 1fr;gap:12px}
-  .mcard{width:170px;height:92px;padding:14px 16px}
+  .mcard{min-width:170px;height:92px;padding:14px 16px}
   .mcard b{font-size:22px}
   .vlist li{grid-template-columns:76px 1fr}
   .course{padding:22px}
@@ -433,6 +442,7 @@ body.has-dock footer{padding-bottom:calc(32px + 80px)}
 }
 </style>
 <script>document.documentElement.classList.add('js')</script>
+<!--JSONLD-->
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -506,19 +516,17 @@ body.has-dock footer{padding-bottom:calc(32px + 80px)}
   <nav class="marquee" id="marquee" aria-label="교육과정 바로 가기">
     <div class="track">
       <a class="mcard" href="#c1"><span class="mono">Course 01<span>↘</span></span><b>정규반</b></a>
-      <a class="mcard" href="#c2"><span class="mono">Course 02<span>↘</span></span><b>속성반</b></a>
-      <a class="mcard" href="#c3"><span class="mono">Course 03<span>↘</span></span><b>마스터반</b></a>
-      <a class="mcard" href="#c4"><span class="mono">Course 04<span>↘</span></span><b>필드반</b></a>
+      <a class="mcard" href="#c2"><span class="mono">Course 02<span>↘</span></span><b>3급 속성 자격증반</b></a>
+      <a class="mcard" href="#c3"><span class="mono">Course 03<span>↘</span></span><b>실전 마스터반</b></a>
+      <a class="mcard" href="#c4"><span class="mono">Course 04<span>↘</span></span><b>실전 필드반</b></a>
       <a class="mcard" href="#c5"><span class="mono">Course 05<span>↘</span></span><b>취미반</b></a>
-      <a class="mcard" href="#c6"><span class="mono">Course 06<span>↘</span></span><b>핸들링반</b></a>
-      <a class="mcard" href="#c7"><span class="mono">Course 07<span>↘</span></span><b>원데이클래스</b></a>
+      <a class="mcard" href="#c6"><span class="mono">Course 06<span>↘</span></span><b>원데이클래스</b></a>
       <a class="mcard" href="#c1" aria-hidden="true" tabindex="-1"><span class="mono">Course 01<span>↘</span></span><b>정규반</b></a>
-      <a class="mcard" href="#c2" aria-hidden="true" tabindex="-1"><span class="mono">Course 02<span>↘</span></span><b>속성반</b></a>
-      <a class="mcard" href="#c3" aria-hidden="true" tabindex="-1"><span class="mono">Course 03<span>↘</span></span><b>마스터반</b></a>
-      <a class="mcard" href="#c4" aria-hidden="true" tabindex="-1"><span class="mono">Course 04<span>↘</span></span><b>필드반</b></a>
+      <a class="mcard" href="#c2" aria-hidden="true" tabindex="-1"><span class="mono">Course 02<span>↘</span></span><b>3급 속성 자격증반</b></a>
+      <a class="mcard" href="#c3" aria-hidden="true" tabindex="-1"><span class="mono">Course 03<span>↘</span></span><b>실전 마스터반</b></a>
+      <a class="mcard" href="#c4" aria-hidden="true" tabindex="-1"><span class="mono">Course 04<span>↘</span></span><b>실전 필드반</b></a>
       <a class="mcard" href="#c5" aria-hidden="true" tabindex="-1"><span class="mono">Course 05<span>↘</span></span><b>취미반</b></a>
-      <a class="mcard" href="#c6" aria-hidden="true" tabindex="-1"><span class="mono">Course 06<span>↘</span></span><b>핸들링반</b></a>
-      <a class="mcard" href="#c7" aria-hidden="true" tabindex="-1"><span class="mono">Course 07<span>↘</span></span><b>원데이클래스</b></a>
+      <a class="mcard" href="#c6" aria-hidden="true" tabindex="-1"><span class="mono">Course 06<span>↘</span></span><b>원데이클래스</b></a>
     </div>
   </nav>
 
@@ -624,17 +632,17 @@ body.has-dock footer{padding-bottom:calc(32px + 80px)}
     <div class="wrap">
       <div class="head">
         <span class="mono">04 — Courses</span>
-        <h2 id="courses-h">목표에 맞는<br><span class="dim">교육과정 7가지</span></h2>
+        <h2 id="courses-h">목표에 맞는<br><span class="dim">교육과정 6가지</span></h2>
       </div>
       <div class="courses">
-        <article class="course" id="c1"><span class="no">01</span><h3>정규반</h3><p class="desc">취업·창업을 준비하는 입문자를 위한 기본 과정</p><p class="len">KKF 애견미용사 3급·2급 · 각 5~6개월</p><div class="price"><span class="mono">교육비</span><b><small>월</small>550,000원</b></div></article>
-        <article class="course" id="c2"><span class="no">02</span><h3>속성반</h3><p class="desc">짧은 기간에 자격증을 따고 싶은 분 · 해외 거주·외국인 환영</p><p class="len">3급 약 3개월</p><div class="price"><span class="mono">교육비</span><b><small>월</small>1,100,000원</b></div></article>
-        <article class="course" id="c3"><span class="no">03</span><h3>마스터반</h3><p class="desc">본원에서 2급까지 딴 졸업생을 위한 심화 과정 · 애견미용실 현장실습 포함</p><p class="len">미용실 실습 6개월 · 1급 12개월</p><div class="price"><span class="mono">교육비</span><b><small>월</small>700,000원</b></div></article>
-        <article class="course" id="c4"><span class="no">04</span><h3>필드반</h3><p class="desc">현직 애견미용사를 위한 보강 과정 · 견종별 스타일, 얼굴컷</p><div class="price"><span class="mono">교육비</span><b><small>월</small>600,000원</b></div></article>
+        <article class="course" id="c1"><span class="no">01</span><h3>정규반 <small>취업·자격증</small></h3><p class="desc">취업·창업을 준비하는 입문자를 위한 기본 과정</p><p class="len">KKF 애견미용사 3급·2급 · 각 5~6개월</p><div class="price"><span class="mono">교육비</span><b><small>월</small>550,000원</b></div></article>
+        <article class="course" id="c2"><span class="no">02</span><h3>3급 속성 자격증반</h3><p class="desc">짧은 기간에 자격증을 따고 싶은 분 · 해외 거주·외국인 환영</p><p class="len">3급 약 3개월</p><div class="price"><span class="mono">교육비</span><b><small>월</small>1,100,000원</b></div></article>
+        <article class="course" id="c3"><span class="no">03</span><h3>실전 마스터반</h3><p class="desc">본원에서 2급까지 딴 졸업생을 위한 심화 과정 · 애견미용실 현장실습 포함</p><p class="len">미용실 실습 6개월 · 1급 12개월</p><div class="price"><span class="mono">교육비</span><b><small>월</small>700,000원</b></div></article>
+        <article class="course" id="c4"><span class="no">04</span><h3>실전 필드반</h3><p class="desc">현직 애견미용사를 위한 보강 과정 · 견종별 스타일, 얼굴컷</p><div class="price"><span class="mono">교육비</span><b><small>월</small>600,000원</b></div></article>
         <article class="course" id="c5"><span class="no">05</span><h3>취미반</h3><p class="desc">내 반려견을 직접 미용하고 관리하고 싶은 분 (자격증 과정 아님)</p><div class="price"><span class="mono">교육비</span><b><small>월</small>500,000원</b></div></article>
-        <article class="course" id="c6"><span class="no">06</span><h3>핸들링반</h3><p class="desc">도그쇼 핸들러 자격 과정 · 도그쇼 관람 포함</p><p class="len">12주</p><div class="price"><span class="mono">교육비</span><b><small>월</small>400,000원</b></div></article>
-        <article class="course" id="c7"><span class="no">07</span><h3>원데이클래스</h3><p class="desc">애견미용 실무 주제를 하루 경험하는 클래스 · 사전 공지 모집</p><div class="price"><span class="mono">교육비</span><b><small>1회</small>100,000원</b></div></article>
+        <article class="course" id="c6"><span class="no">06</span><h3>원데이클래스</h3><p class="desc">애견미용 실무 주제를 하루 경험하는 클래스 · 사전 공지 모집</p><div class="price"><span class="mono">교육비</span><b><small>1회</small>100,000원</b></div></article>
       </div>
+      <div class="more"><a class="glass frosted" href="/courses/">교육비·과정 한눈에 보기 <span class="arrow" aria-hidden="true">→</span></a></div>
     </div>
   </section>
 
@@ -654,12 +662,29 @@ body.has-dock footer{padding-bottom:calc(32px + 80px)}
     </div>
   </section>
 
+  <!-- 자주 묻는 질문: academy.json 의 faq 와 같은 내용이어야 한다 -->
+  <section class="block alt" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="head">
+        <span class="mono">06 — FAQ</span>
+        <h2 id="faq-h">자주 묻는<br><span class="dim">질문</span></h2>
+      </div>
+      <div class="faq">
+        <details open><summary>하남 에이원 애견미용학원 교육비는 얼마인가요?</summary><p>정규반은 월 550,000원, 3급 속성 자격증반은 월 1,100,000원, 실전 마스터반은 월 700,000원, 실전 필드반은 월 600,000원, 취미반은 월 500,000원이에요. 원데이클래스는 1회 100,000원이에요.</p></details>
+        <details><summary>자격증까지 얼마나 걸리나요?</summary><p>정규반은 KKF 애견미용사 3급과 2급이 각각 5~6개월이에요. 3급 속성 자격증반은 3급까지 약 3개월이에요. 1급은 실전 마스터반에서 12개월 과정으로 준비해요.</p></details>
+        <details><summary>직장인도 다닐 수 있나요?</summary><p>네. 화·수·목 18:00–22:00 야간반이 있어요. 오전반(10:00–14:00)과 오후반(14:00–18:00)도 있어서 생활에 맞는 시간대를 고르면 돼요.</p></details>
+        <details><summary>실제 강아지로 실습하나요?</summary><p>네. 실견 실습은 주 2회이고, 그중 1회는 꼬똥이에요. 목요일에는 위그로 라인과 가위 기본기를 연습해요.</p></details>
+        <details><summary>학원은 어디에 있고, 상담은 어떻게 하나요?</summary><p>경기 하남시 미사대로 430, 2층 218호예요. 미사역 5번 출구에서 걸어서 7분 걸려요. 방문 상담은 예약제라 네이버 톡톡이나 전화 031-699-6500으로 먼저 일정을 잡아 주세요.</p></details>
+      </div>
+    </div>
+  </section>
+
   <!-- 수강생 이야기 -->
-  <section class="block" id="reviews" aria-labelledby="reviews-h" style="padding-top:0">
+  <section class="block" id="reviews" aria-labelledby="reviews-h">
     <div class="wrap">
       <div class="review">
         <div class="head" style="margin:0">
-          <span class="mono">06 — Blog</span>
+          <span class="mono">07 — Blog</span>
           <h2 id="reviews-h">수강생 이야기와 소식은<br><span class="dim">블로그에서</span></h2>
         </div>
         <div class="review-btns">
@@ -677,7 +702,7 @@ body.has-dock footer{padding-bottom:calc(32px + 80px)}
   <section class="block" id="visit" aria-labelledby="visit-h">
     <div class="wrap">
       <div class="head">
-        <span class="mono">07 — Visit</span>
+        <span class="mono">08 — Visit</span>
         <h2 id="visit-h">오시는 길과<br><span class="dim">상담</span></h2>
       </div>
       <div class="visit">
