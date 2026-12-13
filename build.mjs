@@ -36,7 +36,7 @@ if (items.length) {
 const ac = JSON.parse(readFileSync(join(ROOT, 'academy.json'), 'utf8'));
 const won = (n) => n.toLocaleString('en-US') + '원';
 for (const c of ac.courses) {
-  const card = home.match(new RegExp(`<article class="course" id="${c.id}">.*?</article>`, 's'))?.[0] || '';
+  const card = home.match(new RegExp(`<article class="course[^"]*" id="${c.id}">.*?</article>`, 's'))?.[0] || '';
   if (!card.includes(`<h3>${c.name}`) || !card.includes(won(c.price))) throw new Error(`첫 화면 과정 카드와 academy.json이 달라요: ${c.name}`);
 }
 for (const f of ac.faq) if (!home.includes(`<summary>${f.q}</summary><p>${f.a}</p>`)) throw new Error(`첫 화면 질문과 academy.json이 달라요: ${f.q}`);
@@ -46,7 +46,7 @@ const day = (d, opens, closes) => ({ '@type': 'OpeningHoursSpecification', dayOf
 const course = (c) => ({
   '@type': 'Offer', price: c.price, priceCurrency: 'KRW', url: SITE + '/courses/',
   priceSpecification: { '@type': 'UnitPriceSpecification', price: c.price, priceCurrency: 'KRW', unitText: c.unit },
-  itemOffered: { '@type': 'Course', name: c.name, description: [c.desc, c.len].filter(Boolean).join(' / '), provider: { '@id': ORG } },
+  itemOffered: { '@type': 'Course', name: c.name, description: [c.desc, c.len, c.note].filter(Boolean).join(' / '), provider: { '@id': ORG } },
 });
 const org = {
   '@type': ['EducationalOrganization', 'LocalBusiness'], '@id': ORG, name: ac.name, url: SITE + '/', telephone: '+82-' + ac.phone.slice(1),
@@ -61,7 +61,7 @@ home = home.replace('<!--JSONLD-->', () => ld(org, faqLd));
 writeFileSync(join(OUT, 'index.html'), home);
 
 // 교육과정·교육비 페이지
-const rows = ac.courses.map((c) => `<tr><th scope="row">${esc(c.name)}${c.tag ? ` <small>${esc(c.tag)}</small>` : ''}</th><td>${esc(c.desc)}${c.len ? `<span class="len">${esc(c.len)}</span>` : ''}</td><td class="won"><small>${c.unit}</small> ${won(c.price)}</td></tr>`).join('\n');
+const rows = ac.courses.map((c) => `<tr><th scope="row">${esc(c.name)}${c.tag ? ` <small>${esc(c.tag)}</small>` : ''}<span class="tag">${esc(c.note)}</span></th><td>${esc(c.desc)}${c.len ? `<span class="len">${esc(c.len)}</span>` : ''}</td><td class="won"><small>${c.unit}</small> ${won(c.price)}</td></tr>`).join('\n');
 const tpl = readFileSync(join(ROOT, 'courses.template.html'), 'utf8');
 mkdirSync(join(OUT, 'courses'), { recursive: true });
 writeFileSync(join(OUT, 'courses', 'index.html'), tpl
