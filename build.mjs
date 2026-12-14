@@ -6,7 +6,7 @@
 //   - robots.txt   정식 오픈 전에는 검색 막기
 // 설정은 site.config.json 한 곳에서 바꾼다.
 
-import { readFileSync, writeFileSync, mkdirSync, rmSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync } from 'node:fs';
 import { join } from 'node:path';
 import { fetchFeed } from './lib/naver-feed.mjs';
 
@@ -18,6 +18,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
+cpSync(join(ROOT, 'images'), join(OUT, 'images'), { recursive: true });
 
 let home = readFileSync(join(ROOT, 'index.html'), 'utf8');
 
@@ -49,7 +50,8 @@ const course = (c) => ({
   itemOffered: { '@type': 'Course', name: c.name, description: [c.desc, c.len, c.note].filter(Boolean).join(' / '), provider: { '@id': ORG } },
 });
 const org = {
-  '@type': ['EducationalOrganization', 'LocalBusiness'], '@id': ORG, name: ac.name, url: SITE + '/', telephone: '+82-' + ac.phone.slice(1),
+  '@type': ['EducationalOrganization', 'LocalBusiness'], '@id': ORG, name: ac.name, description: ac.desc, url: SITE + '/',
+  image: ['share.jpg', 'classroom.webp', 'live-scissoring.webp', 'scissor-demo.webp'].map((f) => `${SITE}/images/${f}`), telephone: '+82-' + ac.phone.slice(1),
   address: { '@type': 'PostalAddress', addressCountry: 'KR', addressRegion: '경기도', addressLocality: '하남시', streetAddress: ac.street },
   openingHoursSpecification: [day(['Monday'], '10:00', '17:00'), day(['Tuesday', 'Wednesday', 'Thursday'], '10:00', '22:00')],
   sameAs: ac.links,
@@ -57,7 +59,10 @@ const org = {
 };
 const faqLd = { '@type': 'FAQPage', mainEntity: ac.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 const ld = (...g) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': g }).replace(/</g, '\\u003c')}</script>`;
-home = home.replace('<!--JSONLD-->', () => ld(org, faqLd));
+const site = { '@type': 'WebSite', '@id': SITE + '/#site', name: ac.name, url: SITE + '/', inLanguage: 'ko', publisher: { '@id': ORG } };
+const page = { '@type': 'WebPage', '@id': SITE + '/courses/', name: '교육과정과 교육비', url: SITE + '/courses/', inLanguage: 'ko', dateModified: ac.updated, isPartOf: { '@id': SITE + '/#site' }, about: { '@id': ORG },
+  breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: ac.name, item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '교육과정과 교육비', item: SITE + '/courses/' }] } };
+home = home.replace('<!--JSONLD-->', () => ld(org, site, faqLd));
 writeFileSync(join(OUT, 'index.html'), home);
 
 // 교육과정·교육비 페이지
@@ -67,10 +72,10 @@ mkdirSync(join(OUT, 'courses'), { recursive: true });
 writeFileSync(join(OUT, 'courses', 'index.html'), tpl
   .replace('<!--ROBOTS-->', cfg.launched ? '' : '<meta name="robots" content="noindex, nofollow">')
   .replace('<!--ICON-->', () => home.match(/<link rel="icon"[^>]*>/)?.[0] || '')
-  .replaceAll('{{SITE}}', SITE).replace('<!--ROWS-->', () => rows).replace('<!--JSONLD-->', () => ld(org)));
+  .replaceAll('{{SITE}}', SITE).replace('<!--ROWS-->', () => rows).replace('<!--JSONLD-->', () => ld(org, site, page)).replace('{{UPDATED}}', ac.updated.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, '$1년 $2월 $3일')));
 
 // 사이트맵
-const lastmod = new Date(statSync(join(ROOT, 'index.html')).mtime.getTime() + 9 * 3600e3).toISOString().slice(0, 10);
+const lastmod = ac.updated; // academy.json 의 updated. 내용을 고치면 날짜도 바꾼다
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${esc(SITE + '/')}</loc><lastmod>${lastmod}</lastmod></url>
