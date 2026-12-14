@@ -259,12 +259,13 @@ section.alt{background:var(--bg-2)}
 .pic{overflow:hidden;border-radius:20px;background:var(--bg-3)}
 .pic img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .8s var(--ease)}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo .pic{border-radius:14px}
+.scene{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.scene .pic:first-child{grid-column:1/-1}.scene .pic:first-child img{aspect-ratio:16/9}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:clamp(28px,5vw,56px)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
 @media (hover:hover){.pic:hover img{transform:scale(1.025)}}
 @media (min-width:861px){.row.has-pic{grid-template-columns:80px 1fr minmax(280px,38%);gap:20px 32px;align-items:center}.row.has-pic .num{align-self:start}}
 @media (max-width:860px){.row.has-pic>.pic,.row.has-pic>.duo{grid-column:1/-1;margin-top:8px}}
-@media (max-width:640px){.trio{grid-template-columns:1fr 1fr;gap:8px}.trio .pic:first-child{grid-column:1/-1}.trio .pic{border-radius:14px}}
+@media (max-width:640px){.scene{grid-template-columns:1fr 1fr;gap:8px}.scene .pic{border-radius:14px}.scene .pic:first-child img{aspect-ratio:4/3;object-position:30% 50%}.scene .pic:last-child{grid-column:1/-1}.trio{grid-template-columns:1fr 1fr;gap:8px}.trio .pic:first-child{grid-column:1/-1}.trio .pic{border-radius:14px}}
 @media (max-width:520px){.pair{gap:8px}.pair .pic{border-radius:14px}.pair .pic img{aspect-ratio:1}}
 .row p{color:var(--ink-2);margin-top:8px;max-width:40em}
 
@@ -592,6 +593,23 @@ body.has-dock footer{padding-bottom:calc(32px + 80px)}
         <div class="row has-pic"><span class="num">01</span><div><h3>켄넬 직영, 매주 꼬똥 실견</h3><p>원장이 운영하는 꼬똥 드 툴레아 켄넬 '러브썸꼬똥'의 꼬똥이 매주 실습견으로 들어와요.<br>실견 실습은 주 2회, 그중 1회가 꼬똥이에요.<br>꼬똥은 모질과 모량이 달라 미용비가 15만 원부터 시작하는 견종이라, 배워 두면 취업·창업 뒤 단가를 높일 수 있어요.</p></div><div class="pic"><img src="/images/live-grooming.webp" width="1200" height="900" loading="lazy" decoding="async" alt="에이원 애견미용학원 실견 실습에서 꼬똥의 얼굴 털을 빗기는 모습"></div></div>
         <div class="row has-pic"><span class="num">02</span><div><h3>학원과 같은 층에 직영 샵</h3><p>애견미용사 대부분은 첫 일을 미용샵에서 시작해요.<br>에이원은 같은 층 직영 샵 툴레아살롱과 함께 움직여, 실제 고객 미용 흐름을 가까이서 볼 수 있어요.</p></div><div class="duo"><div class="pic"><img src="/images/salon.webp" width="1200" height="900" loading="lazy" decoding="async" alt="에이원 애견미용학원과 같은 층에 있는 직영 샵 툴레아살롱의 미용 공간"></div><div class="pic"><img src="/images/salon-2.webp" width="1200" height="900" loading="lazy" decoding="async" alt="에이원 애견미용학원과 같은 층에 있는 직영 샵 툴레아살롱의 아치형 문과 대기 공간"></div></div></div>
         <div class="row has-pic"><span class="num">03</span><div><h3>10년 이상 경력 강사진, 소수정예</h3><p>수업이 끝난 뒤 남아서 연습하는 것도 지원해요.</p></div><div class="pic"><img src="/images/scissor-demo.webp" width="1200" height="900" loading="lazy" decoding="async" alt="에이원 애견미용학원 강사가 위그로 가위질을 시연하는 모습"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 수업 풍경 -->
+  <section class="block" id="scene" aria-labelledby="scene-h" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="head">
+        <span class="mono">Class days</span>
+        <h2 id="scene-h">수업이 있는 날의<br><span class="dim">에이원 실습실</span></h2>
+        <p class="lead">에이원 애견미용학원 수업은 화·수·목, 오전·오후·야간으로 나눠 열려요.<br>수강생들이 한 실습실에서 실견과 위그를 연습하고, 세미나도 함께 들어요.</p>
+      </div>
+      <div class="scene">
+        <div class="pic"><img src="/images/class-day.webp" width="1800" height="1012" loading="lazy" decoding="async" alt="에이원 애견미용학원 실습실에서 수강생 여러 명이 실견과 위그로 미용을 연습하는 수업 모습"></div>
+        <div class="pic"><img src="/images/seminar.webp" width="1200" height="900" loading="lazy" decoding="async" alt="에이원 애견미용학원 세미나에서 위그 시연을 지켜보는 참석자들"></div>
+        <div class="pic"><img src="/images/dry-practice.webp" width="1200" height="900" loading="lazy" decoding="async" alt="에이원 애견미용학원 수강생들이 강아지 털을 빗고 말리는 실습 모습"></div>
+        <div class="pic"><img src="/images/wig-demo.webp" width="1200" height="900" loading="lazy" decoding="async" alt="에이원 애견미용학원 강사의 위그 커트 시연을 둘러서서 보는 수강생들"></div>
       </div>
     </div>
   </section>
