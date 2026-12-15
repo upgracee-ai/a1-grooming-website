@@ -48,6 +48,9 @@ tbody tr:first-child .tag{border-color:transparent;font-weight:600;color:var(--a
 thead th:last-child{text-align:right;padding-right:0}
 .won small{font-size:14px;font-weight:500;color:var(--ink-2)}
 .asof{margin:0 0 10px;font-size:14px;color:var(--ink-3)}
+.fees{margin:14px 0 0;font-size:15px;color:var(--ink-2)}
+.hrs{white-space:nowrap}
+.refund tbody th{width:auto;font-size:17px}.refund td{text-align:right;color:var(--ink)}
 .pic{margin-top:56px;overflow:hidden;border-radius:20px}.pic img{display:block;width:100%;height:auto;aspect-ratio:21/9;object-fit:cover}
 @media (max-width:640px){.pic img{aspect-ratio:3/2}}
 ul{margin:0;padding-left:1.2em;color:var(--ink-2)}li{margin:8px 0}
@@ -71,18 +74,32 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--ink-3);f
 <p class="lead">하남 에이원 애견미용학원 정규반 교육비는 월 550,000원이에요.<br>처음 배우는 분께는 정규반을 먼저 권해요. 기초부터 배우면서 3급과 2급을 차례로 준비할 수 있어요.</p>
 <p class="asof">{{UPDATED}} 기준 · 에이원애견미용학원 · 경기도광주하남교육지원청 등록 제 하남274호</p>
 <table>
-<thead><tr><th scope="col">과정</th><th scope="col">대상·기간</th><th scope="col">교육비</th></tr></thead>
+<thead><tr><th scope="col">교습과정</th><th scope="col">대상·기간</th><th scope="col">교습시간</th><th scope="col">교습비</th></tr></thead>
 <tbody>
 <!--ROWS-->
 </tbody>
 </table>
+<p class="fees">모든 과정 기타경비(교재비·재료비 등) 없음 · 표시한 교습비가 실제로 내는 금액 전부예요. 교습시간은 교육청에 신고한 월 총 교습시간이에요.</p>
 <h2>수업 시간</h2>
 <ul>
-<li>수업은 화·수·목이에요. 오전반 10:00–14:00, 오후반 14:00–18:00, 야간반 18:00–22:00 중에서 골라요.</li>
+<li>정규반 수업은 화·수·목이에요. 오전반 10:00–14:00, 오후반 14:00–18:00, 야간반 18:00–22:00 중에서 골라요.</li>
+<li>다른 과정의 수업 요일과 시간은 상담에서 안내해요.</li>
 <li>월요일 10:00–17:00은 자유 실습이에요.</li>
 <li>금·토·일은 휴무예요.</li>
 </ul>
 <div class="pic"><img src="/images/classroom.webp" width="1600" height="1067" loading="lazy" decoding="async" alt="미용 테이블과 드라이룸이 있는 에이원 애견미용학원 실습실"></div>
+<h2>교습비 반환 기준</h2>
+<p class="fees">학원법 시행령 [별표 4]에 따라 아래와 같이 돌려 드려요. 교습기간이 1개월을 넘으면, 반환 사유가 생긴 달은 아래 기준으로 계산하고 나머지 달의 교습비는 전액 돌려 드려요.</p>
+<table class="refund">
+<thead><tr><th scope="col">수강을 그만둔 때</th><th scope="col">돌려받는 금액</th></tr></thead>
+<tbody>
+<tr><th scope="row">교습 시작 전</th><td>낸 교습비 전액</td></tr>
+<tr><th scope="row">총 교습시간의 1/3이 지나기 전</th><td>낸 교습비의 2/3</td></tr>
+<tr><th scope="row">총 교습시간의 1/3 ~ 1/2이 지나기 전</th><td>낸 교습비의 1/2</td></tr>
+<tr><th scope="row">총 교습시간의 1/2이 지난 뒤</th><td>반환 없음</td></tr>
+<tr><th scope="row">학원이 교습을 할 수 없게 되거나, 학습자가 감염병 등으로 격리된 경우</th><td>낸 교습비에서 이미 지난 날만큼(일할 계산)을 뺀 금액</td></tr>
+</tbody>
+</table>
 <h2>위치와 상담</h2>
 <ul>
 <li>경기 하남시 미사대로 430, 2층 218호 (미사역 5번 출구 도보 7분)</li>

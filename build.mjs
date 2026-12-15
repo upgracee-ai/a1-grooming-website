@@ -38,7 +38,13 @@ const ac = JSON.parse(readFileSync(join(ROOT, 'academy.json'), 'utf8'));
 const won = (n) => n.toLocaleString('en-US') + '원';
 for (const c of ac.courses) {
   const card = home.match(new RegExp(`<article class="course[^"]*" id="${c.id}">.*?</article>`, 's'))?.[0] || '';
-  if (!card.includes(`<h3>${c.name}`) || !card.includes(won(c.price))) throw new Error(`첫 화면 과정 카드와 academy.json이 달라요: ${c.name}`);
+  if (!card.includes(`<h3>${c.name}`) || !card.includes(won(c.price)) || !card.includes(c.hours)) throw new Error(`첫 화면 과정 카드와 academy.json(교육청 신고값)이 달라요: ${c.name}`);
+}
+// 신고하지 않은 과정 카드가 화면에 있으면 멈춘다
+for (const id of home.matchAll(/<article class="course[^"]*" id="([^"]+)"/g)) if (!ac.courses.some((c) => c.id === id[1])) throw new Error(`academy.json에 없는 과정 카드: ${id[1]}`);
+if (!home.includes(`교육과정 ${ac.courses.length}가지`)) throw new Error('과정 개수 제목이 academy.json과 달라요');
+if (!home.includes(ac.otherFees)) throw new Error('기타경비 표시가 없어요');
+{
 }
 // 학원법 제15조③: 광고에 등록번호·학원 명칭 표시 → 빠지면 배포를 멈춘다
 if (!home.includes(ac.regNo) || !home.includes(ac.regName)) throw new Error('첫 화면에 학원 등록번호·명칭이 없어요');
@@ -50,7 +56,7 @@ const day = (d, opens, closes) => ({ '@type': 'OpeningHoursSpecification', dayOf
 const course = (c) => ({
   '@type': 'Offer', price: c.price, priceCurrency: 'KRW', url: SITE + '/courses/',
   priceSpecification: { '@type': 'UnitPriceSpecification', price: c.price, priceCurrency: 'KRW', unitText: c.unit },
-  itemOffered: { '@type': 'Course', name: c.name, description: [c.desc, c.len, c.note].filter(Boolean).join(' / '), provider: { '@id': ORG } },
+  itemOffered: { '@type': 'Course', name: c.name, description: [c.desc, '교습시간 ' + c.hours, c.len, c.note].filter(Boolean).join(' / '), provider: { '@id': ORG } },
 });
 const org = {
   '@type': ['EducationalOrganization', 'LocalBusiness'], '@id': ORG, name: ac.name, legalName: ac.regName, identifier: { '@type': 'PropertyValue', name: ac.regOffice + ' 학원 등록번호', value: ac.regNo }, description: ac.desc, url: SITE + '/',
@@ -69,7 +75,7 @@ home = home.replace('<!--JSONLD-->', () => ld(org, site, faqLd));
 writeFileSync(join(OUT, 'index.html'), home);
 
 // 교육과정·교육비 페이지
-const rows = ac.courses.map((c) => `<tr><th scope="row">${esc(c.name)}${c.tag ? ` <small>${esc(c.tag)}</small>` : ''}<span class="tag">${esc(c.note)}</span></th><td>${esc(c.desc)}${c.len ? `<span class="len">${esc(c.len)}</span>` : ''}</td><td class="won"><small>${c.unit}</small> ${won(c.price)}</td></tr>`).join('\n');
+const rows = ac.courses.map((c) => `<tr><th scope="row">${esc(c.name)}${c.tag ? ` <small>${esc(c.tag)}</small>` : ''}<span class="tag">${esc(c.note)}</span></th><td>${esc(c.desc)}${c.len ? `<span class="len">${esc(c.len)}</span>` : ''}</td><td class="hrs">${esc(c.hours)}</td><td class="won"><small>${c.unit}</small> ${won(c.price)}</td></tr>`).join('\n');
 const tpl = readFileSync(join(ROOT, 'courses.template.html'), 'utf8');
 mkdirSync(join(OUT, 'courses'), { recursive: true });
 writeFileSync(join(OUT, 'courses', 'index.html'), tpl
