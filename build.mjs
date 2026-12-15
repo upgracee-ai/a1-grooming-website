@@ -40,6 +40,9 @@ for (const c of ac.courses) {
   const card = home.match(new RegExp(`<article class="course[^"]*" id="${c.id}">.*?</article>`, 's'))?.[0] || '';
   if (!card.includes(`<h3>${c.name}`) || !card.includes(won(c.price))) throw new Error(`첫 화면 과정 카드와 academy.json이 달라요: ${c.name}`);
 }
+// 학원법 제15조③: 광고에 등록번호·학원 명칭 표시 → 빠지면 배포를 멈춘다
+if (!home.includes(ac.regNo) || !home.includes(ac.regName)) throw new Error('첫 화면에 학원 등록번호·명칭이 없어요');
+if (!readFileSync(join(ROOT, 'courses.template.html'), 'utf8').includes(ac.regNo)) throw new Error('교육비 페이지에 학원 등록번호가 없어요');
 for (const f of ac.faq) if (!home.includes(`<summary>${f.q}</summary><p>${f.a}</p>`)) throw new Error(`첫 화면 질문과 academy.json이 달라요: ${f.q}`);
 
 const ORG = SITE + '/#academy';
@@ -50,7 +53,7 @@ const course = (c) => ({
   itemOffered: { '@type': 'Course', name: c.name, description: [c.desc, c.len, c.note].filter(Boolean).join(' / '), provider: { '@id': ORG } },
 });
 const org = {
-  '@type': ['EducationalOrganization', 'LocalBusiness'], '@id': ORG, name: ac.name, description: ac.desc, url: SITE + '/',
+  '@type': ['EducationalOrganization', 'LocalBusiness'], '@id': ORG, name: ac.name, legalName: ac.regName, identifier: { '@type': 'PropertyValue', name: ac.regOffice + ' 학원 등록번호', value: ac.regNo }, description: ac.desc, url: SITE + '/',
   image: ['share.jpg', 'classroom.webp', 'live-scissoring.webp', 'scissor-demo.webp'].map((f) => `${SITE}/images/${f}`), telephone: '+82-' + ac.phone.slice(1),
   address: { '@type': 'PostalAddress', addressCountry: 'KR', addressRegion: '경기도', addressLocality: '하남시', streetAddress: ac.street },
   openingHoursSpecification: [day(['Monday'], '10:00', '17:00'), day(['Tuesday', 'Wednesday', 'Thursday'], '10:00', '22:00')],
