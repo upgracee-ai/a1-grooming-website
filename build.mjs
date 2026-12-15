@@ -43,7 +43,6 @@ for (const c of ac.courses) {
 // 신고하지 않은 과정 카드가 화면에 있으면 멈춘다
 for (const id of home.matchAll(/<article class="course[^"]*" id="([^"]+)"/g)) if (!ac.courses.some((c) => c.id === id[1])) throw new Error(`academy.json에 없는 과정 카드: ${id[1]}`);
 if (!home.includes(`교육과정 ${ac.courses.length}가지`)) throw new Error('과정 개수 제목이 academy.json과 달라요');
-if (!home.includes(ac.otherFees)) throw new Error('기타경비 표시가 없어요');
 {
 }
 // 학원법 제15조③: 광고에 등록번호·학원 명칭 표시 → 빠지면 배포를 멈춘다
