@@ -257,16 +257,17 @@ section.alt{background:var(--bg-2)}
 .row .num{display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 8px;border-radius:999px;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--acc-ink);background:linear-gradient(180deg,#fff,var(--acc));box-shadow:0 0 14px var(--glow);flex:none;justify-self:start;margin-top:4px}
 .row.nonum{grid-template-columns:1fr}
 .pic{overflow:hidden;border-radius:20px;background:var(--bg-3)}
-.pic img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .8s var(--ease)}
+.pic img{display:block;width:100%;height:auto;transition:transform .8s var(--ease)}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo .pic{border-radius:14px}
-.scene{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.scene .pic:first-child{grid-column:1/-1}.scene .pic:first-child img{aspect-ratio:16/9}
+.scene{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.scene .pic:first-child{grid-column:1/-1}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:clamp(28px,5vw,56px)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
 @media (hover:hover){.pic:hover img{transform:scale(1.025)}}
 @media (min-width:861px){.row.has-pic{grid-template-columns:80px 1fr minmax(280px,38%);gap:20px 32px;align-items:center}.row.has-pic .num{align-self:start}}
 @media (max-width:860px){.row.has-pic>.pic,.row.has-pic>.duo{grid-column:1/-1;margin-top:8px}}
-@media (max-width:640px){.scene{grid-template-columns:1fr 1fr;gap:8px}.scene .pic{border-radius:14px}.scene .pic:first-child img{aspect-ratio:4/3;object-position:30% 50%}.scene .pic:last-child{grid-column:1/-1}.trio{grid-template-columns:1fr 1fr;gap:8px}.trio .pic:first-child{grid-column:1/-1}.trio .pic{border-radius:14px}}
-@media (max-width:520px){.pair{gap:8px}.pair .pic{border-radius:14px}.pair .pic img{aspect-ratio:1}}
+@media (max-width:860px){.row.has-pic>.pic{max-width:440px}}
+@media (max-width:640px){.scene{grid-template-columns:1fr 1fr;gap:8px}.scene .pic{border-radius:14px}.scene .pic:last-child{grid-column:1/-1}.trio{grid-template-columns:1fr 1fr;gap:8px}.trio .pic:first-child{grid-column:1/-1}.trio .pic{border-radius:14px}}
+@media (max-width:520px){.pair{gap:8px}.pair .pic{border-radius:14px}}
 .row p{color:var(--ink-2);margin-top:8px;max-width:40em}
 
 /* 원장·강사 */
@@ -578,7 +579,7 @@ body.has-dock footer{padding-bottom:calc(32px + 80px)}
         </ol>
         <p class="wk-key"><i class="k-real"></i>실견: 실제 강아지로 미용(주 2회, 1회는 꼬똥) <i class="k-wig"></i>위그: 라인·가위 기본기 <span class="wk-free"><i class="k-free"></i>자유 실습: 월 10–17시, 부족한 부분을 자유롭게 보완</span></p>
       </div>
-      <div class="pair"><div class="pic"><img src="/images/live-scissoring.webp" width="1200" height="900" loading="lazy" decoding="async" alt="실견 수업에서 흰 강아지를 가위로 다듬는 손"></div><div class="pic"><img src="/images/wig-practice.webp" width="1200" height="900" loading="lazy" decoding="async" alt="위그 수업에서 연습용 인형 털을 가위로 다듬는 모습"></div></div>
+      <div class="pair"><div class="pic"><img src="/images/live-scissoring-full.webp" width="1200" height="1600" loading="lazy" decoding="async" alt="실견 수업에서 흰 강아지를 가위로 다듬는 손"></div><div class="pic"><img src="/images/wig-practice-full.webp" width="1200" height="1600" loading="lazy" decoding="async" alt="위그 수업에서 연습용 인형 털을 가위로 다듬는 모습"></div></div>
     </div>
   </section>
 
@@ -591,9 +592,9 @@ body.has-dock footer{padding-bottom:calc(32px + 80px)}
         <p class="lead">에이원 애견미용학원은 경기 하남 미사에 있는 한국애견연맹(KKF) 정식 인증 학원이에요.<br>자격증은 시작일 뿐, 현장에서 실제로 일할 수 있는 실력을 목표로 합니다.</p>
       </div>
       <div class="rows">
-        <div class="row has-pic"><span class="num">01</span><div><h3>켄넬 직영, 매주 꼬똥 실견</h3><p>원장이 운영하는 꼬똥 드 툴레아 켄넬 '러브썸꼬똥'의 꼬똥이 매주 실습견으로 들어와요.<br>실견 실습은 주 2회, 그중 1회가 꼬똥이에요.<br>꼬똥은 모질과 모량이 달라 미용비가 15만 원부터 시작하는 견종이라, 배워 두면 취업·창업 뒤 단가를 높일 수 있어요.</p></div><div class="pic"><img src="/images/live-grooming.webp" width="1200" height="900" loading="lazy" decoding="async" alt="에이원 애견미용학원 실견 실습에서 꼬똥의 얼굴 털을 빗기는 모습"></div></div>
+        <div class="row has-pic"><span class="num">01</span><div><h3>켄넬 직영, 매주 꼬똥 실견</h3><p>원장이 운영하는 꼬똥 드 툴레아 켄넬 '러브썸꼬똥'의 꼬똥이 매주 실습견으로 들어와요.<br>실견 실습은 주 2회, 그중 1회가 꼬똥이에요.<br>꼬똥은 모질과 모량이 달라 미용비가 15만 원부터 시작하는 견종이라, 배워 두면 취업·창업 뒤 단가를 높일 수 있어요.</p></div><div class="pic"><img src="/images/live-grooming-full.webp" width="1200" height="1600" loading="lazy" decoding="async" alt="에이원 애견미용학원 실견 실습에서 꼬똥의 얼굴 털을 빗기는 모습"></div></div>
         <div class="row has-pic"><span class="num">02</span><div><h3>학원과 같은 층에 직영 샵</h3><p>애견미용사 대부분은 첫 일을 미용샵에서 시작해요.<br>에이원은 같은 층 직영 샵 툴레아살롱과 함께 움직여, 실제 고객 미용 흐름을 가까이서 볼 수 있어요.</p></div><div class="duo"><div class="pic"><img src="/images/salon.webp" width="1200" height="900" loading="lazy" decoding="async" alt="에이원 애견미용학원과 같은 층에 있는 직영 샵 툴레아살롱의 미용 공간"></div><div class="pic"><img src="/images/salon-2.webp" width="1200" height="900" loading="lazy" decoding="async" alt="에이원 애견미용학원과 같은 층에 있는 직영 샵 툴레아살롱의 아치형 문과 대기 공간"></div></div></div>
-        <div class="row has-pic"><span class="num">03</span><div><h3>10년 이상 경력 강사진, 소수정예</h3><p>수업이 끝난 뒤 남아서 연습하는 것도 지원해요.</p></div><div class="pic"><img src="/images/scissor-demo.webp" width="1200" height="900" loading="lazy" decoding="async" alt="에이원 애견미용학원 강사가 위그로 가위질을 시연하는 모습"></div></div>
+        <div class="row has-pic"><span class="num">03</span><div><h3>10년 이상 경력 강사진, 소수정예</h3><p>수업이 끝난 뒤 남아서 연습하는 것도 지원해요.</p></div><div class="pic"><img src="/images/scissor-demo-full.webp" width="1200" height="1600" loading="lazy" decoding="async" alt="에이원 애견미용학원 강사가 위그로 가위질을 시연하는 모습"></div></div>
       </div>
     </div>
   </section>
@@ -658,7 +659,7 @@ body.has-dock footer{padding-bottom:calc(32px + 80px)}
       </div>
       <div class="rows">
         <div class="row nonum"><div><h3>직영 샵 툴레아살롱</h3><p>학원과 같은 층에 있는 애견미용숍이에요.<br>실제 고객 미용이 어떻게 흘러가는지 가까이서 볼 수 있어요.</p></div></div>
-        <div class="row nonum"><div><h3>툴레아살롱 현역 미용사의 실무 지도</h3><p>같은 층 툴레아살롱에서 일하는 현역 미용사가 때때로 수업에 들어와 실무와 미용을 직접 지도해요.</p></div></div>
+        <div class="row nonum"><div><h3>툴레아살롱 미용사의 특별 세미나</h3><p>10년 경력의 툴레아살롱 미용사들로부터 실무적인 특별 세미나도 경험하실 수 있어요.</p></div></div>
         <div class="row nonum"><div><h3>대회·도그쇼 출전 지도</h3><p>국내외 미용대회와 도그쇼 출전을 함께 준비해요.</p></div></div>
       </div>
     </div>
