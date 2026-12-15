@@ -46,6 +46,7 @@ if (!home.includes(`교육과정 ${ac.courses.length}가지`)) throw new Error('
 {
 }
 // 학원법 제15조③: 광고에 등록번호·학원 명칭 표시 → 빠지면 배포를 멈춘다
+if (!home.includes(ac.notice) || !readFileSync(join(ROOT, 'courses.template.html'), 'utf8').includes(ac.notice)) throw new Error('정원·교습기간·기타경비 안내가 없어요');
 if (!home.includes(ac.regNo) || !home.includes(ac.regName)) throw new Error('첫 화면에 학원 등록번호·명칭이 없어요');
 if (!readFileSync(join(ROOT, 'courses.template.html'), 'utf8').includes(ac.regNo)) throw new Error('교육비 페이지에 학원 등록번호가 없어요');
 for (const f of ac.faq) if (!home.includes(`<summary>${f.q}</summary><p>${f.a}</p>`)) throw new Error(`첫 화면 질문과 academy.json이 달라요: ${f.q}`);
