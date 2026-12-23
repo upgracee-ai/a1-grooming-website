@@ -2,6 +2,8 @@
 // dist/ 폴더에 아래를 만든다.
 //   - index.html   첫 화면 + 네이버 블로그 최신 글 3개(배포 시점 기준. 화면에서 다시 최신으로 갱신됨)
 //   - courses/     교육과정·교육비 페이지 (academy.json + courses.template.html)
+//   - night-class/ job/ how-to-choose/  질문 하나에 페이지 하나 (guides.mjs)
+//   - llms.txt     AI가 읽는 학원 요약 · public/ 폴더의 아이콘과 검색 알림용 키 파일
 //   - sitemap.xml  사이트맵
 //   - robots.txt   정식 오픈 전에는 검색 막기
 // 설정은 site.config.json 한 곳에서 바꾼다.
@@ -9,6 +11,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync } from 'node:fs';
 import { join } from 'node:path';
 import { fetchFeed } from './lib/naver-feed.mjs';
+import makeGuides, { updated as guidesUpdated } from './guides.mjs';
 
 const ROOT = import.meta.dirname;
 const OUT = join(ROOT, 'dist');
@@ -19,6 +22,8 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 cpSync(join(ROOT, 'images'), join(OUT, 'images'), { recursive: true });
+
+cpSync(join(ROOT, 'public'), OUT, { recursive: true });
 
 let home = readFileSync(join(ROOT, 'index.html'), 'utf8');
 
@@ -43,8 +48,6 @@ for (const c of ac.courses) {
 // 신고하지 않은 과정 카드가 화면에 있으면 멈춘다
 for (const id of home.matchAll(/<article class="course[^"]*" id="([^"]+)"/g)) if (!ac.courses.some((c) => c.id === id[1])) throw new Error(`academy.json에 없는 과정 카드: ${id[1]}`);
 if (!home.includes(`교육과정 ${ac.courses.length}가지`)) throw new Error('과정 개수 제목이 academy.json과 달라요');
-{
-}
 // 학원법 제15조③: 광고에 등록번호·학원 명칭 표시 → 빠지면 배포를 멈춘다
 if (!home.includes(ac.notice) || !readFileSync(join(ROOT, 'courses.template.html'), 'utf8').includes(ac.notice)) throw new Error('정원·교습기간·기타경비 안내가 없어요');
 if (!home.includes(ac.regNo) || !home.includes(ac.regName)) throw new Error('첫 화면에 학원 등록번호·명칭이 없어요');
@@ -71,6 +74,10 @@ const ld = (...g) => `<script type="application/ld+json">${JSON.stringify({ '@co
 const site = { '@type': 'WebSite', '@id': SITE + '/#site', name: ac.name, url: SITE + '/', inLanguage: 'ko', publisher: { '@id': ORG } };
 const page = { '@type': 'WebPage', '@id': SITE + '/courses/', name: '교육과정과 교육비', url: SITE + '/courses/', inLanguage: 'ko', dateModified: ac.updated, isPartOf: { '@id': SITE + '/#site' }, about: { '@id': ORG },
   breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: ac.name, item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '교육과정과 교육비', item: SITE + '/courses/' }] } };
+const guides = makeGuides(ac, won);
+if (!home.includes('<!--GUIDES-->')) throw new Error('첫 화면에 안내 페이지 링크 자리가 없어요');
+const guideLinks = (skip) => `<div class="guides"><h3>조금 더 자세한 답</h3><ul>${guides.filter((g) => g.slug !== skip).map((g) => `<li><a href="/${g.slug}/">${esc(g.link)} <span aria-hidden="true">→</span></a></li>`).join('')}</ul></div>`;
+home = home.replace('<!--GUIDES-->', () => guideLinks());
 home = home.replace('<!--JSONLD-->', () => ld(org, site, faqLd));
 writeFileSync(join(OUT, 'index.html'), home);
 
@@ -83,12 +90,66 @@ writeFileSync(join(OUT, 'courses', 'index.html'), tpl
   .replace('<!--ICON-->', () => home.match(/<link rel="icon"[^>]*>/)?.[0] || '')
   .replaceAll('{{SITE}}', SITE).replace('<!--ROWS-->', () => rows).replace('<!--JSONLD-->', () => ld(org, site, page)).replace('{{UPDATED}}', ac.updated.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, '$1년 $2월 $3일')));
 
+// 질문별 안내 페이지: 교육비 페이지의 머리·모양을 그대로 쓰고 본문만 바꾼다
+const kday = (d) => d.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, '$1년 $2월 $3일');
+for (const g of guides) {
+  const url = `${SITE}/${g.slug}/`;
+  const gp = { ...page, '@id': url, url, name: g.h1, description: g.desc, dateModified: guidesUpdated, breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [page.breadcrumb.itemListElement[0], { '@type': 'ListItem', position: 2, name: g.h1, item: url }] } };
+  const main = `<main class="wrap guide">
+<h1>${esc(g.h1)}</h1>
+<p class="lead">${g.lead}</p>
+${g.body}
+<div class="btns"><a class="btn p" href="https://talk.naver.com/wjbnion">톡톡으로 물어보기</a><a class="btn" href="tel:${ac.phone}">전화 상담</a><a class="btn" href="/courses/">전체 교육과정과 교육비</a></div>
+${guideLinks(g.slug)}
+<p class="asof" style="margin:40px 0">${kday(guidesUpdated)} 기준 · ${ac.regName} · ${ac.regOffice} 등록 ${ac.regNo}<br>${ac.notice}</p>
+</main>`;
+  const out = tpl
+    .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(g.title)}</title>`)
+    .replace(/(<meta name="description" content=")[^"]*/, (_, a) => a + esc(g.desc))
+    .replace(/(<meta property="og:title" content=")[^"]*/, (_, a) => a + esc(g.h1))
+    .replace(/(<meta property="og:description" content=")[^"]*/, (_, a) => a + esc(g.desc))
+    .replaceAll('{{SITE}}/courses/', url).replaceAll('{{SITE}}', SITE)
+    .replace('<!--ROBOTS-->', cfg.launched ? '' : '<meta name="robots" content="noindex, nofollow">')
+    .replace('<!--ICON-->', () => home.match(/<link rel="icon"[^>]*>/)?.[0] || '')
+    .replace('<!--JSONLD-->', () => ld(org, site, gp))
+    .replace(/<main[\s\S]*<\/main>/, () => main);
+  mkdirSync(join(OUT, g.slug), { recursive: true });
+  writeFileSync(join(OUT, g.slug, 'index.html'), out);
+}
+
+// AI가 읽는 요약
+writeFileSync(join(OUT, 'llms.txt'), `# ${ac.name}
+
+> ${ac.desc}
+
+- 주소: 경기 하남시 ${ac.street} (미사역 5번 출구 도보 7분)
+- 전화: ${ac.phone} · 네이버 톡톡: https://talk.naver.com/wjbnion
+- 운영: 월 10:00–17:00(자유 실습), 화·수·목 10:00–22:00, 금·토·일 휴무
+- 정규반 시간대: 오전 10:00–14:00, 오후 14:00–18:00, 야간 18:00–22:00
+- 학원 등록: ${ac.regOffice} ${ac.regNo}
+- 기준일: ${ac.updated}
+
+## 교육과정과 교습비
+${ac.courses.map((c) => `- ${c.name}: ${c.hours}, ${c.unit} ${won(c.price)}. ${c.desc} (${c.note})`).join('\n')}
+${ac.notice}
+
+## 페이지
+- [학원 소개](${SITE}/)
+- [교육과정과 교육비](${SITE}/courses/)
+${guides.map((g) => `- [${g.h1}](${SITE}/${g.slug}/)`).join('\n')}
+${ac.links.map((l) => `- ${l}`).join('\n')}
+
+## 자주 묻는 질문
+${ac.faq.map((f) => `### ${f.q}\n${f.a}`).join('\n\n')}
+`);
+
 // 사이트맵
 const lastmod = ac.updated; // academy.json 의 updated. 내용을 고치면 날짜도 바꾼다
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${esc(SITE + '/')}</loc><lastmod>${lastmod}</lastmod></url>
   <url><loc>${esc(SITE + '/courses/')}</loc><lastmod>${lastmod}</lastmod></url>
+${guides.map((g) => `  <url><loc>${esc(`${SITE}/${g.slug}/`)}</loc><lastmod>${guidesUpdated}</lastmod></url>`).join('\n')}
 </urlset>
 `);
 

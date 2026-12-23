@@ -19,11 +19,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="ko_KR">
 <!--ICON-->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preload" as="font" type="font/woff2" href="/a1-sans.woff2" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
 <style>
+@font-face{font-family:'A1 Sans';src:url(/a1-sans.woff2) format('woff2');font-weight:400 800;font-display:swap}
 :root{--bg:#070b18;--ink-2:rgba(255,255,255,.78);--ink-3:rgba(255,255,255,.6);--line:rgba(255,255,255,.12);--acc:#8fd3ff;--acc-ink:#061633}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#fff;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:17px;line-height:1.65;letter-spacing:-0.02em;word-break:keep-all}
+body{margin:0;background:var(--bg);color:#fff;font-family:"A1 Sans","Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:17px;line-height:1.65;letter-spacing:-0.02em;word-break:keep-all}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
 .wrap{max-width:1000px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
@@ -54,6 +56,8 @@ thead th:last-child{text-align:right;padding-right:0}
 .pic{margin-top:56px;overflow:hidden;border-radius:20px}.pic img{display:block;width:100%;height:auto;aspect-ratio:21/9;object-fit:cover}
 @media (max-width:640px){.pic img{aspect-ratio:3/2}}
 ul{margin:0;padding-left:1.2em;color:var(--ink-2)}li{margin:8px 0}
+.guide p{margin:0 0 14px;color:var(--ink-2)}.guide .lead{margin-bottom:0}.guide .btns{margin-bottom:40px}.guide table{margin-top:18px}.guides h3{margin:0;font-size:20px}.guides ul{list-style:none;padding:0;margin-top:8px}.guides li{margin:0}.guides a{display:flex;justify-content:space-between;align-items:center;min-height:52px;border-bottom:1px solid var(--line);color:var(--acc)}
+.guide tbody th{font-size:17px}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin:56px 0 88px}
 .btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:16px;border:1px solid rgba(255,255,255,.24);font-weight:600}
 .btn.p{color:var(--acc-ink);background:linear-gradient(180deg,#fff,var(--acc));border-color:transparent}
@@ -87,7 +91,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--ink-3);f
 <li>월요일 10:00–17:00은 자유 실습이에요.</li>
 <li>금·토·일은 휴무예요.</li>
 </ul>
-<div class="pic"><img src="/images/classroom.webp" width="1600" height="1067" loading="lazy" decoding="async" alt="미용 테이블과 드라이룸이 있는 에이원 애견미용학원 실습실"></div>
+<div class="pic"><img src="/images/classroom.webp" srcset="/images/classroom-640.webp 640w, /images/classroom.webp 1600w" sizes="(max-width:1000px) 92vw, 900px" width="1600" height="1067" loading="lazy" decoding="async" alt="미용 테이블과 드라이룸이 있는 에이원 애견미용학원 실습실"></div>
 <h2>교습비 반환 기준</h2>
 <p class="fees">학원법 시행령 [별표 4]에 따라 아래와 같이 돌려 드려요. 교습기간이 1개월을 넘으면, 반환 사유가 생긴 달은 아래 기준으로 계산하고 나머지 달의 교습비는 전액 돌려 드려요.</p>
 <table class="refund">
