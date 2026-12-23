@@ -12,6 +12,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync } from 'node:fs'
 import { join } from 'node:path';
 import { fetchFeed } from './lib/naver-feed.mjs';
 import makeGuides, { updated as guidesUpdated } from './guides.mjs';
+import { more, columns as makeColumns } from './guides-more.mjs';
 
 const ROOT = import.meta.dirname;
 const OUT = join(ROOT, 'dist');
@@ -66,6 +67,7 @@ const org = {
   image: ['share.jpg', 'classroom.webp', 'live-scissoring-full.webp', 'scissor-demo-full.webp'].map((f) => `${SITE}/images/${f}`), telephone: '+82-' + ac.phone.slice(1),
   address: { '@type': 'PostalAddress', addressCountry: 'KR', addressRegion: '경기도', addressLocality: '하남시', streetAddress: ac.street },
   openingHoursSpecification: [day(['Monday', 'Friday'], '10:00', '17:00'), day(['Tuesday', 'Wednesday', 'Thursday'], '10:00', '22:00')],
+  geo: { '@type': 'GeoCoordinates', latitude: ac.geo[0], longitude: ac.geo[1] }, areaServed: ac.areas,
   sameAs: ac.links,
   hasOfferCatalog: { '@type': 'OfferCatalog', name: '교육과정과 교육비', itemListElement: ac.courses.map(course) },
 };
@@ -74,9 +76,19 @@ const ld = (...g) => `<script type="application/ld+json">${JSON.stringify({ '@co
 const site = { '@type': 'WebSite', '@id': SITE + '/#site', name: ac.name, url: SITE + '/', inLanguage: 'ko', publisher: { '@id': ORG } };
 const page = { '@type': 'WebPage', '@id': SITE + '/courses/', name: '교육과정과 교육비', url: SITE + '/courses/', inLanguage: 'ko', dateModified: ac.updated, isPartOf: { '@id': SITE + '/#site' }, about: { '@id': ORG },
   breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: ac.name, item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: '교육과정과 교육비', item: SITE + '/courses/' }] } };
-const guides = makeGuides(ac, won);
+// 첫 화면에 있는 사진을 설명(alt)까지 그대로 가져다 쓴다
+const pic = (f) => {
+  const tag = [...home.matchAll(/<img[^>]*>/g)].map((m) => m[0]).find((t) => t.includes('images/' + f));
+  if (!tag) throw new Error('첫 화면에 없는 사진: ' + f);
+  const at = (n) => tag.match(new RegExp(`\\b${n}="([^"]*)"`))?.[1];
+  const small = f.replace('.webp', '-640.webp');
+  return `<div class="pic${+at('height') > +at('width') ? ' tall' : ''}"><img src="/images/${f}"${tag.includes(small) ? ` srcset="/images/${small} 640w, /images/${f} ${at('width')}w" sizes="(max-width:1000px) 92vw, 900px"` : ''} width="${at('width')}" height="${at('height')}" loading="lazy" decoding="async" alt="${at('alt')}"></div>`;
+};
+const base = makeGuides(ac, won);
+const guides = [...more(ac, won, pic), ...base];
+const columns = makeColumns(ac, won, pic);
 if (!home.includes('<!--GUIDES-->')) throw new Error('첫 화면에 안내 페이지 링크 자리가 없어요');
-const guideLinks = (skip) => `<div class="guides"><h3>조금 더 자세한 답</h3><ul>${guides.filter((g) => g.slug !== skip).map((g) => `<li><a href="/${g.slug}/">${esc(g.link)} <span aria-hidden="true">→</span></a></li>`).join('')}</ul></div>`;
+const guideLinks = (skip) => `<div class="guides"><h3>조금 더 자세한 답</h3><ul>${guides.filter((g) => g.slug !== skip).map((g) => `<li><a href="/${g.slug}/">${esc(g.link)} <span aria-hidden="true">→</span></a></li>`).join('')}<li><a href="/column/">애견미용 칼럼 <span aria-hidden="true">→</span></a></li></ul></div>`;
 home = home.replace('<!--GUIDES-->', () => guideLinks());
 home = home.replace('<!--JSONLD-->', () => ld(org, site, faqLd));
 writeFileSync(join(OUT, 'index.html'), home);
@@ -92,13 +104,22 @@ writeFileSync(join(OUT, 'courses', 'index.html'), tpl
 
 // 질문별 안내 페이지: 교육비 페이지의 머리·모양을 그대로 쓰고 본문만 바꾼다
 const kday = (d) => d.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, '$1년 $2월 $3일');
-for (const g of guides) {
+const columnPages = columns.map((c) => ({ ...c, slug: 'column/' + c.slug, h1: c.title, title: `${c.title} | 에이원`, article: true,
+  body: `<p class="asof">글 에이원 애견미용학원 · ${kday(c.date)}</p>\n${c.body}` }));
+const columnIndex = { slug: 'column', title: '애견미용 칼럼 | 하남 에이원 애견미용학원', desc: '애견미용을 배우는 분들이 자주 묻는 질문에 하남 에이원 애견미용학원이 한 편씩 답해요.', h1: '애견미용 칼럼',
+  lead: '하남 에이원 애견미용학원이 애견미용을 배우는 분들의 질문에 한 편씩 답해요.',
+  body: `<div class="guides"><ul>${columnPages.map((c) => `<li><a href="/${c.slug}/">${esc(c.h1)} <span class="date">${kday(c.date)}</span></a></li>`).join('')}</ul></div>` };
+for (const g of [...guides, columnIndex, ...columnPages]) {
   const url = `${SITE}/${g.slug}/`;
   const gp = { ...page, '@id': url, url, name: g.h1, description: g.desc, dateModified: guidesUpdated, breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [page.breadcrumb.itemListElement[0], { '@type': 'ListItem', position: 2, name: g.h1, item: url }] } };
+  if (g.article) {
+    Object.assign(gp, { '@type': 'Article', headline: g.h1, datePublished: g.date, dateModified: g.date, author: { '@id': ORG }, publisher: { '@id': ORG }, image: SITE + '/images/share.jpg', mainEntityOfPage: url });
+    gp.breadcrumb = { ...gp.breadcrumb, itemListElement: [page.breadcrumb.itemListElement[0], { '@type': 'ListItem', position: 2, name: '애견미용 칼럼', item: SITE + '/column/' }, { '@type': 'ListItem', position: 3, name: g.h1, item: url }] };
+  }
   const main = `<main class="wrap guide">
 <h1>${esc(g.h1)}</h1>
 <p class="lead">${g.lead}</p>
-${g.body}
+${g.body.trimStart().startsWith('<div class="pic') ? g.body.replace('loading="lazy" ', 'fetchpriority="high" ') : g.body}
 <div class="btns"><a class="btn p" href="https://talk.naver.com/wjbnion">톡톡으로 물어보기</a><a class="btn" href="tel:${ac.phone}">전화 상담</a><a class="btn" href="/courses/">전체 교육과정과 교육비</a></div>
 ${guideLinks(g.slug)}
 <p class="asof" style="margin:40px 0">${kday(guidesUpdated)} 기준 · ${ac.regName} · ${ac.regOffice} 등록 ${ac.regNo}<br>${ac.notice}</p>
@@ -136,7 +157,7 @@ ${ac.notice}
 ## 페이지
 - [학원 소개](${SITE}/)
 - [교육과정과 교육비](${SITE}/courses/)
-${guides.map((g) => `- [${g.h1}](${SITE}/${g.slug}/)`).join('\n')}
+${[...guides, columnIndex, ...columnPages].map((g) => `- [${g.h1}](${SITE}/${g.slug}/)`).join('\n')}
 ${ac.links.map((l) => `- ${l}`).join('\n')}
 
 ## 자주 묻는 질문
@@ -149,8 +170,17 @@ writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${esc(SITE + '/')}</loc><lastmod>${lastmod}</lastmod></url>
   <url><loc>${esc(SITE + '/courses/')}</loc><lastmod>${lastmod}</lastmod></url>
-${guides.map((g) => `  <url><loc>${esc(`${SITE}/${g.slug}/`)}</loc><lastmod>${guidesUpdated}</lastmod></url>`).join('\n')}
+${[...guides, columnIndex, ...columnPages].map((g) => `  <url><loc>${esc(`${SITE}/${g.slug}/`)}</loc><lastmod>${g.date || (g.slug === 'column' ? columns[0].date : guidesUpdated)}</lastmod></url>`).join('\n')}
 </urlset>
+`);
+
+// 칼럼 새 글 알림(RSS)
+writeFileSync(join(OUT, 'rss.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>${esc(ac.name)} 칼럼</title><link>${SITE}/column/</link><description>${esc(columnIndex.desc)}</description><language>ko</language>
+<atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml"/>
+${columnPages.map((c) => `<item><title>${esc(c.h1)}</title><link>${SITE}/${c.slug}/</link><guid>${SITE}/${c.slug}/</guid><pubDate>${new Date(c.date + 'T09:00:00+09:00').toUTCString()}</pubDate><description>${esc(c.lead)}</description></item>`).join('\n')}
+</channel></rss>
 `);
 
 // robots.txt
