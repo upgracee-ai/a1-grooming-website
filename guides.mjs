@@ -47,7 +47,7 @@ export default (ac, won) => {
 <tr><th scope="row">진짜 강아지 다루기</th><td>주 2회 실견 실습. 그중 1회는 꼬똥</td></tr>
 <tr><th scope="row">가위 기본기</th><td>목요일 위그 수업</td></tr>
 <tr><th scope="row">샵에서 일하는 모습 보기</th><td>같은 층에 직영 샵 툴레아살롱이 있음</td></tr>
-<tr><th scope="row">더 연습하기</th><td>수업 뒤 남아서 연습, 월요일 10:00–17:00 자유 실습</td></tr>
+<tr><th scope="row">더 연습하기</th><td>수업 뒤 남아서 연습, 월·금요일 10:00–17:00 자유 실습</td></tr>
 </tbody></table>
 <h2>처음부터 배우면 어떤 과정이 맞나요?</h2>
 <p>취업이나 창업을 준비하는 입문자에게는 정규반을 권해요. ${main.hours}, 교습비는 ${fee}이에요.</p>`,
@@ -64,7 +64,7 @@ export default (ac, won) => {
 <table><thead><tr><th scope="col">질문</th><th scope="col">에이원의 답 (정규반)</th></tr></thead><tbody>
 <tr><th scope="row">실견 수업은 일주일에 몇 번인가요?</th><td>2번, 화·수요일</td></tr>
 <tr><th scope="row">어떤 강아지를 만나나요?</th><td>일주일에 한 번은 꼬똥, 다른 날은 여러 견종</td></tr>
-<tr><th scope="row">수업이 끝난 뒤에도 연습할 수 있나요?</th><td>네. 월요일 10:00–17:00에는 자유 실습도 있어요</td></tr>
+<tr><th scope="row">수업이 끝난 뒤에도 연습할 수 있나요?</th><td>네. 월·금요일 10:00–17:00에는 자유 실습도 있어요</td></tr>
 <tr><th scope="row">누가 가르치나요?</th><td>경력 10년 이상 강사진</td></tr>
 <tr><th scope="row">수업 시간과 교습비는요?</th><td>${main.hours}, ${fee}</td></tr>
 </tbody></table>

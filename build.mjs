@@ -65,7 +65,7 @@ const org = {
   '@type': ['EducationalOrganization', 'LocalBusiness'], '@id': ORG, name: ac.name, legalName: ac.regName, identifier: { '@type': 'PropertyValue', name: ac.regOffice + ' 학원 등록번호', value: ac.regNo }, description: ac.desc, url: SITE + '/',
   image: ['share.jpg', 'classroom.webp', 'live-scissoring-full.webp', 'scissor-demo-full.webp'].map((f) => `${SITE}/images/${f}`), telephone: '+82-' + ac.phone.slice(1),
   address: { '@type': 'PostalAddress', addressCountry: 'KR', addressRegion: '경기도', addressLocality: '하남시', streetAddress: ac.street },
-  openingHoursSpecification: [day(['Monday'], '10:00', '17:00'), day(['Tuesday', 'Wednesday', 'Thursday'], '10:00', '22:00')],
+  openingHoursSpecification: [day(['Monday', 'Friday'], '10:00', '17:00'), day(['Tuesday', 'Wednesday', 'Thursday'], '10:00', '22:00')],
   sameAs: ac.links,
   hasOfferCatalog: { '@type': 'OfferCatalog', name: '교육과정과 교육비', itemListElement: ac.courses.map(course) },
 };
@@ -124,7 +124,7 @@ writeFileSync(join(OUT, 'llms.txt'), `# ${ac.name}
 
 - 주소: 경기 하남시 ${ac.street} (미사역 5번 출구 도보 7분)
 - 전화: ${ac.phone} · 네이버 톡톡: https://talk.naver.com/wjbnion
-- 운영: 월 10:00–17:00(자유 실습), 화·수·목 10:00–22:00, 금·토·일 휴무
+- 운영: 월·금 10:00–17:00(자유 실습, 원하는 분만), 화·수·목 10:00–22:00, 토·일 휴무
 - 정규반 시간대: 오전 10:00–14:00, 오후 14:00–18:00, 야간 18:00–22:00
 - 학원 등록: ${ac.regOffice} ${ac.regNo}
 - 기준일: ${ac.updated}
