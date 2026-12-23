@@ -155,7 +155,7 @@ ${guides.map((g) => `  <url><loc>${esc(`${SITE}/${g.slug}/`)}</loc><lastmod>${gu
 
 // robots.txt
 writeFileSync(join(OUT, 'robots.txt'), cfg.launched
-  ? `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`
+  ? `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n${cfg.daumTool ? `\n${cfg.daumTool}\n` : ''}`
   : `User-agent: *\nDisallow: /\n# 정식 오픈 전이라 검색을 막아 둠. site.config.json 의 launched 를 true 로 바꾸면 풀림.\n`);
 
 console.log(`완료: 네이버 블로그 글 ${items.length}개 채움 → dist/${cfg.launched ? '' : ' · 오픈 전이라 검색 막힘'}`);
