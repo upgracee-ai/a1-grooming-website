@@ -1,6 +1,6 @@
 // 질문 하나에 페이지 하나. 사실만 적는다(가격·시간은 academy.json 값을 그대로 가져온다).
 // 여기 글을 고치면 아래 updated 도 바꾼다.
-export const updated = '2026-12-23';
+export const updated = '2026-12-24';
 
 export default (ac, won) => {
   const main = ac.courses.find((c) => c.id === 'c1');
@@ -49,6 +49,8 @@ export default (ac, won) => {
 <tr><th scope="row">샵에서 일하는 모습 보기</th><td>같은 층에 직영 샵 툴레아살롱이 있음</td></tr>
 <tr><th scope="row">더 연습하기</th><td>수업 뒤 남아서 연습, 월·금요일 10:00–17:00 자유 실습</td></tr>
 </tbody></table>
+<h2>툴레아살롱 견습생으로 지원할 수 있나요?</h2>
+<p>네. 에이원 애견미용학원은 같은 층 직영 샵 툴레아살롱에서 일할 견습생 지원을 받고 있어요. 지원 조건과 하는 일은 상담 때 안내해 드려요.</p>
 <h2>처음부터 배우면 어떤 과정이 맞나요?</h2>
 <p>취업이나 창업을 준비하는 입문자에게는 정규반을 권해요. ${main.hours}, 교습비는 ${fee}이에요.</p>`,
     },
